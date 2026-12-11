@@ -170,6 +170,7 @@
 </div>
 
 <script src="tf.min.js"></script>
+<script src="model-data.js"></script>
 <script>
 /* ============================================================
    Content (English / Spanish)
@@ -497,7 +498,15 @@ function loadModel(){
     modelPromise = (async ()=>{
       try { await tf.setBackend("webgl"); } catch(e){ await tf.setBackend("cpu"); }
       await tf.ready();
-      const m = await tf.loadLayersModel("model.json?v=2");
+      if (!window.TM_MODEL || !window.TM_WEIGHTS_B64) throw new Error("model-data.js did not load");
+      const bin = atob(window.TM_WEIGHTS_B64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      const m = await tf.loadLayersModel(tf.io.fromMemory({
+        modelTopology: window.TM_MODEL.modelTopology,
+        weightSpecs: window.TM_MODEL.weightSpecs,
+        weightData: bytes.buffer
+      }));
       tf.tidy(()=>m.predict(tf.zeros([1,224,224,3])));   // warm up
       model = m;
       return m;
