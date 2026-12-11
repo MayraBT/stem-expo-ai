@@ -105,6 +105,64 @@
   .career .k{font-weight:900}
   .career .close{position:absolute;top:14px;right:14px}
 
+
+  /* ---------- career tour ---------- */
+  .tour{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
+  .tbar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+  .tbar h2{margin:0;font-size:20px;flex:1;line-height:1.15}
+  .tprog{height:8px;background:#eef2f8;flex:none}
+  .tprog i{display:block;height:100%;width:0;background:var(--accent,var(--blue));transition:width .3s}
+  .tbody{flex:1;overflow:auto;padding:20px;display:flex;justify-content:center}
+  .tscene{width:100%;max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .tscene.one{grid-template-columns:minmax(0,1fr)}
+  .tphoto{width:100%;border-radius:22px;object-fit:cover;aspect-ratio:4/3;background:#dfe5ee;display:block}
+  .credit{font-size:13px;color:var(--muted);margin-top:6px}
+  .tkicker{font-size:15px;font-weight:900;color:var(--accent,var(--blue));margin:0 0 6px}
+  .tscene h3{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 12px}
+  .tscene p{font-size:19px;line-height:1.45;margin:0 0 12px}
+  .fact{background:var(--accent-soft,#e8efff);border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.4}
+  .tools{display:grid;gap:10px;margin-top:6px}
+  .tool{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;min-height:64px}
+  .tool .ti{font-size:34px;grid-row:span 2}
+  .tool b{font-size:19px}
+  .tool span{font-size:16px;color:var(--muted);line-height:1.35}
+  .tool.open{border-color:var(--accent,var(--blue));background:var(--accent-soft,#e8efff)}
+  .tool.open span{color:var(--ink)}
+  .sortcard{background:var(--card);border-radius:22px;padding:22px;text-align:center;border:2px solid var(--line)}
+  .sortcard .si{font-size:72px;line-height:1}
+  .sortcard .sn{font-size:24px;font-weight:900;margin-top:8px;min-height:2.4em}
+  .bins{display:grid;gap:10px;margin-top:14px}
+  .bins button{background:var(--accent,var(--blue));color:#fff;border-radius:16px;padding:14px;font-weight:900;font-size:20px;min-height:60px}
+  .sortfb{font-size:18px;font-weight:800;min-height:1.6em;margin-top:10px}
+  .ok{color:#15803d}.no{color:#be123c}
+  .score{font-size:16px;color:var(--muted);font-weight:800}
+  .cmp{display:grid;gap:12px;margin:10px 0 14px}
+  .cmp .row{display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:10px;align-items:center;font-weight:800;font-size:16px}
+  .cmp .track{height:26px;background:#eef2f8;border-radius:999px;overflow:hidden}
+  .cmp .fill{height:100%;border-radius:999px;background:var(--accent,var(--blue));width:0;transition:width 1.2s ease-out}
+  .choices{display:grid;gap:10px;margin-top:8px}
+  .choice{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-size:18px;font-weight:700;min-height:60px;line-height:1.3}
+  .choice.right{border-color:#16a34a;background:#e3f6ea}
+  .choice.wrong{border-color:#e11d48;background:#fde8ec}
+  .choice small{display:block;font-weight:600;font-size:16px;margin-top:6px;color:var(--ink)}
+  .road{display:grid;gap:10px}
+  .stop{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+  .stop .num{width:44px;height:44px;border-radius:50%;background:var(--accent,var(--blue));color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+  .stop b{font-size:19px;display:block}
+  .stop span{font-size:16px;line-height:1.4;color:var(--muted)}
+  .stop.open span{color:var(--ink)}
+  .pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .pay div{background:var(--accent-soft,#e8efff);border-radius:14px;padding:8px 12px}
+  .pay strong{display:block;font-size:24px}
+  .qrbox{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+  .qrbox svg{width:110px;height:110px;flex:none}
+  .qrbox p{font-size:15px;margin:0;line-height:1.35;overflow-wrap:anywhere}
+  .tnav{display:flex;gap:10px;padding:12px 18px;background:var(--card);border-top:1px solid var(--line);justify-content:space-between;align-items:center}
+  .tnav .count{font-weight:800;color:var(--muted)}
+  .badge-big{font-size:90px;text-align:center;line-height:1}
+  .hint{font-size:15px;color:var(--muted);font-weight:700}
+  @media (max-width:900px){ .tscene{grid-template-columns:minmax(0,1fr)} .tphoto{aspect-ratio:16/9} }
+
   @media (max-width:900px) and (orientation:portrait){
     .work{grid-template-columns:1fr;grid-template-rows:minmax(300px,44vh) auto;overflow:auto}
     .stations{grid-template-columns:1fr}
@@ -167,6 +225,16 @@
 <!-- ================= CAREER CARD ================= -->
 <div class="modal hidden" id="careerModal">
   <div class="career" id="careerCard"></div>
+</div>
+
+<!-- ================= CAREER TOUR ================= -->
+<div class="tour hidden" id="tour">
+  <div class="tbar"><h2 id="tourTitle"></h2>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    <button class="pill" id="tourExit"></button></div>
+  <div class="tprog"><i id="tourProg"></i></div>
+  <div class="tbody" id="tourBody"></div>
+  <div class="tnav"><button class="ghost-btn" id="tourBack"></button><span class="count" id="tourCount"></span><button class="big-btn" id="tourNext"></button></div>
 </div>
 
 <script src="tf.min.js"></script>
@@ -353,6 +421,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML = tr(el.dataset.t));
   renderHome();
   if (station) renderStation();
+  if (typeof tour !== "undefined" && tour) renderTour();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 
@@ -431,6 +500,7 @@ async function startStation(){
   if (station) await startCamera();
 }
 function goHome(){
+  if (tour) closeTour();
   stopCamera();
   clearExamples();
   station = null;
@@ -674,7 +744,9 @@ $("careerBtn").onclick = ()=>{
     <h2>${L(c.title)}</h2>
     <p><span class="k">${tr("whatTheyDo")}</span> ${L(c.what)}</p>
     <p><span class="k">${tr("aiLink")}</span> ${L(c.ai)}</p>
-    <p><span class="k">${tr("classes")}</span> ${L(c.classes)}</p>`;
+    <p><span class="k">${tr("classes")}</span> ${L(c.classes)}</p>
+    <button class="big-btn" id="exploreBtn" style="width:100%;margin-top:8px">${TT.explore[lang]}</button>`;
+  $("exploreBtn").onclick = openTour;
   $("careerModal").classList.remove("hidden");
   $("closeCareer").onclick = ()=>$("careerModal").classList.add("hidden");
 };
@@ -687,6 +759,307 @@ function touch(){ lastActivity = Date.now(); }
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev, touch, {passive:true}));
 setInterval(()=>{ if (station && holding<0 && Date.now()-lastActivity > IDLE_MS) goHome(); }, 5000);
 document.addEventListener("visibilitychange", ()=>{ if (document.hidden) stopCamera(); else if (station) startCamera(); });
+
+
+/* ============================================================
+   Career tours (6 scenes, about 2–3 minutes)
+   Pay and growth: U.S. Bureau of Labor Statistics, Occupational Outlook Handbook
+   ============================================================ */
+const TT = {
+  explore:  {en:"▶ Explore this career (2–3 min)", es:"▶ Explora esta carrera (2–3 min)"},
+  back:     {en:"← Back", es:"← Atrás"},
+  next:     {en:"Next →", es:"Siguiente →"},
+  done:     {en:"Finish", es:"Terminar"},
+  exit:     {en:"Exit tour", es:"Salir"},
+  of:       {en:(a,b)=>`${a} of ${b}`, es:(a,b)=>`${a} de ${b}`},
+  photo:    {en:"Photo", es:"Foto"},
+  k1:       {en:"The problem", es:"El problema"},
+  k2:       {en:"A day on the job", es:"Un día en el trabajo"},
+  k3:       {en:"Your turn", es:"Tu turno"},
+  k4:       {en:"Where AI fits", es:"Dónde entra la IA"},
+  k5:       {en:"Engineer's choice", es:"La decisión del experto"},
+  k6:       {en:"Your path", es:"Tu camino"},
+  toolsHint:{en:"Tap each tool to see what it's for.", es:"Toca cada herramienta para ver para qué sirve."},
+  sortHint: {en:"Sort each one, as fast as you can. You are the AI!", es:"Clasifica cada uno lo más rápido que puedas. ¡Tú eres la IA!"},
+  right:    {en:"✓ Right!", es:"✓ ¡Correcto!"},
+  wrongIs:  {en:a=>`✗ Not quite. It's ${a}.`, es:a=>`✗ Casi. Es ${a}.`},
+  sortDone: {en:(c,n,s)=>`You got ${c} of ${n} right in ${s} ${s===1?"second":"seconds"}.`, es:(c,n,s)=>`Acertaste ${c} de ${n} en ${s} ${s===1?"segundo":"segundos"}.`},
+  sortAgain:{en:"Play again", es:"Jugar otra vez"},
+  yourAI:   {en:"Your AI at the booth", es:"Tu IA en la estación"},
+  realAI:   {en:"Real AI systems", es:"Sistemas de IA reales"},
+  ex:       {en:n=>`${n} ${n===1?"example":"examples"}`, es:n=>`${n} ${n===1?"ejemplo":"ejemplos"}`},
+  many:     {en:"thousands to millions", es:"miles a millones"},
+  aiLead:   {en:"More good examples → a smarter AI. That's why engineers collect and check data.",
+             es:"Más ejemplos buenos → una IA más inteligente. Por eso los ingenieros reúnen y revisan datos."},
+  pick:     {en:"Pick the best answer.", es:"Elige la mejor respuesta."},
+  roadHint: {en:"Tap each step on the road.", es:"Toca cada paso del camino."},
+  median:   {en:"Median pay", es:"Salario mediano"},
+  perYear:  {en:"a year", es:"al año"},
+  growth:   {en:"Job growth", es:"Crecimiento de empleos"},
+  medianWhy:{en:"Median means the middle: half of these workers earn more, and half earn less.",
+             es:"Mediano significa el del medio: la mitad gana más y la otra mitad gana menos."},
+  source:   {en:"Source: U.S. Bureau of Labor Statistics, Occupational Outlook Handbook (May 2025 pay; 2025–2035 outlook).",
+             es:"Fuente: Oficina de Estadísticas Laborales de EE. UU., Occupational Outlook Handbook (salario de mayo de 2025; proyección 2025–2035)."},
+  scan:     {en:"Scan to keep exploring this career at home:", es:"Escanea para seguir explorando esta carrera en casa:"},
+  stepNow:  {en:"Now: middle school", es:"Ahora: secundaria"},
+  stepHS:   {en:"High school", es:"Preparatoria"},
+  stepCol:  {en:"After high school", es:"Después de la preparatoria"},
+  stepJob:  {en:"On the job", es:"En el trabajo"},
+  hsMore:   {en:"Ask your counselor about Dallas ISD Career Institutes and CTE pathways.",
+             es:"Pregúntale a tu consejero sobre los Career Institutes y los programas CTE de Dallas ISD."},
+  finTitle: {en:"Career Explorer!", es:"¡Explorador(a) de carreras!"},
+  finText:  {en:"You trained an AI, sorted like a machine, fixed a real engineering problem, and mapped your path. That's STEM.",
+             es:"Entrenaste una IA, clasificaste como una máquina, resolviste un problema real de ingeniería y trazaste tu camino. Eso es STEM."}
+};
+
+const TOURS = {
+  recycle:{
+    photos:[{src:"tour-recycle-1.jpg", by:"CP Khanal"},{src:"tour-recycle-2.jpg", by:""}],
+    p1:{h:{en:"Mountains of mixed-up trash", es:"Montañas de basura revuelta"},
+        t:{en:"Every day, trucks bring mixed recycling to sorting plants. Cans, paper, plastic, and food scraps all arrive together, and people have to separate them on fast-moving belts.",
+           es:"Cada día, los camiones llevan reciclaje revuelto a plantas de clasificación. Latas, papel, plástico y restos de comida llegan juntos, y hay que separarlos en bandas que se mueven rápido."},
+        f:{en:"If one wrong item gets mixed in, a whole batch of recycling can end up in the landfill.",
+           es:"Si se mezcla un objeto equivocado, todo un lote de reciclaje puede terminar en el basurero."}},
+    tools:[
+      {i:"💻", n:{en:"Computer models", es:"Modelos en computadora"}, d:{en:"Design new sorting machines and test them on screen before building.", es:"Diseñar máquinas de clasificación y probarlas en pantalla antes de construirlas."}},
+      {i:"🧪", n:{en:"Water and soil tests", es:"Pruebas de agua y suelo"}, d:{en:"Check whether a river, lake, or field has pollution in it.", es:"Revisar si un río, lago o terreno tiene contaminación."}},
+      {i:"🦺", n:{en:"Site visits", es:"Visitas de campo"}, d:{en:"Walk through plants and landfills to find problems and fix them.", es:"Recorrer plantas y basureros para encontrar problemas y resolverlos."}}],
+    sort:{bins:[{en:"♻️ Recycle", es:"♻️ Reciclar"},{en:"🍌 Compost", es:"🍌 Composta"},{en:"🗑️ Trash", es:"🗑️ Basura"}],
+      items:[["🥫",{en:"soda can", es:"lata de refresco"},0],["📰",{en:"newspaper", es:"periódico"},0],["🧴",{en:"plastic bottle", es:"botella de plástico"},0],
+             ["🍎",{en:"apple core", es:"corazón de manzana"},1],["🍂",{en:"dry leaves", es:"hojas secas"},1],["☕",{en:"coffee grounds", es:"café molido usado"},1],
+             ["🥤",{en:"foam cup", es:"vaso de unicel"},2],["🍟",{en:"greasy chip bag", es:"bolsa de papitas grasosa"},2]]},
+    ai:{en:"Some recycling plants now use cameras and robot arms with AI. The camera sees each item on the belt, the AI decides what it is, and the arm picks it out.",
+        es:"Algunas plantas de reciclaje ya usan cámaras y brazos robóticos con IA. La cámara ve cada objeto en la banda, la IA decide qué es y el brazo lo saca."},
+    choice:{q:{en:"The sorting robot keeps putting paper coffee cups in Recycle, but they have a plastic lining. What should the engineer do?",
+               es:"El robot sigue poniendo vasos de café de papel en Reciclar, pero tienen plástico por dentro. ¿Qué debe hacer el ingeniero?"},
+      o:[[{en:"Take many photos of paper cups and retrain the AI", es:"Tomar muchas fotos de vasos de papel y volver a entrenar la IA"},1,
+          {en:"Yes! Better examples fix the AI. You did the same thing in “Fix it.”", es:"¡Sí! Mejores ejemplos arreglan la IA. Hiciste lo mismo en “Arréglala”."}],
+         [{en:"Turn the robot off forever", es:"Apagar el robot para siempre"},0,
+          {en:"Then people would have to sort everything by hand again.", es:"Entonces habría que clasificar todo a mano otra vez."}],
+         [{en:"Ask everyone to stop buying coffee", es:"Pedirle a todos que dejen de comprar café"},0,
+          {en:"You can't control every customer, but you can teach the AI.", es:"No puedes controlar a cada cliente, pero sí puedes enseñarle a la IA."}]]},
+    path:{now:{en:"Math, science, and computer science. Join a science, robotics, or environmental club.", es:"Matemáticas, ciencias e informática. Únete a un club de ciencias, robótica o medio ambiente."},
+          hs:{en:"Algebra, chemistry, biology, physics, and environmental science.", es:"Álgebra, química, biología, física y ciencias ambientales."},
+          col:{en:"Most environmental engineers start with a bachelor's degree in engineering.", es:"La mayoría de los ingenieros ambientales empiezan con una licenciatura en ingeniería."},
+          pay:"$107,110", growth:"6%",
+          gNote:{en:"2025–2035, faster than average", es:"2025–2035, más rápido que el promedio"},
+          bls:{en:"Environmental engineers", es:"Ingenieros ambientales"}}
+  },
+  fresh:{
+    photos:[{src:"tour-fresh-1.jpg", by:"Jonathan David"},{src:"tour-fresh-2.jpg", by:"ThisIsEngineering"}],
+    p1:{h:{en:"Millions of apples, one at a time", es:"Millones de manzanas, una por una"},
+        t:{en:"Farms and packing plants handle huge amounts of fruit and vegetables. Someone has to catch the bruised, moldy, or sick ones before they reach the grocery store.",
+           es:"Las granjas y empacadoras manejan cantidades enormes de frutas y verduras. Alguien tiene que encontrar las golpeadas, con moho o enfermas antes de que lleguen al supermercado."},
+        f:{en:"One moldy fruit in a box can spoil the fruit around it.", es:"Una fruta con moho en una caja puede echar a perder las que están a su lado."}},
+    tools:[
+      {i:"🔬", n:{en:"Microscope", es:"Microscopio"}, d:{en:"Find tiny plant diseases and germs that eyes can't see.", es:"Encontrar enfermedades de plantas y gérmenes que los ojos no ven."}},
+      {i:"🛸", n:{en:"Drones", es:"Drones"}, d:{en:"Take photos from above to spot sick crops across a whole field.", es:"Tomar fotos desde arriba para encontrar cultivos enfermos en todo un campo."}},
+      {i:"📋", n:{en:"Inspection checklist", es:"Lista de inspección"}, d:{en:"Make sure food plants are clean and the food is safe to eat.", es:"Asegurar que las plantas de alimentos estén limpias y la comida sea segura."}}],
+    sort:{bins:[{en:"🍏 Fresh", es:"🍏 Fresco"},{en:"🟤 Spoiled", es:"🟤 Echado a perder"}],
+      items:[["🍌",{en:"bright yellow banana", es:"plátano amarillo brillante"},0],["🍌",{en:"banana with mushy brown spots", es:"plátano con manchas cafés y blandas"},1],
+             ["🍎",{en:"shiny, firm apple", es:"manzana brillante y firme"},0],["🍎",{en:"apple with a soft bruise", es:"manzana con un golpe blando"},1],
+             ["🥬",{en:"crisp green lettuce", es:"lechuga verde y crujiente"},0],["🥬",{en:"slimy brown lettuce", es:"lechuga café y babosa"},1],
+             ["🍓",{en:"bright red strawberry", es:"fresa roja brillante"},0],["🍓",{en:"strawberry with white fuzz", es:"fresa con pelusa blanca"},1]]},
+    ai:{en:"Packing plants use sorting machines with cameras. The AI looks at the color and spots on each piece of fruit and pushes the bad ones aside, faster than a person can.",
+        es:"Las empacadoras usan máquinas clasificadoras con cámaras. La IA revisa el color y las manchas de cada fruta y aparta las malas, más rápido que una persona."},
+    choice:{q:{en:"The camera says good red apples are spoiled whenever the room lights are dim. What should the scientist do?",
+               es:"La cámara dice que las manzanas rojas buenas están echadas a perder cuando la luz del cuarto está baja. ¿Qué debe hacer la científica?"},
+      o:[[{en:"Retrain the AI with photos taken in bright AND dim light", es:"Volver a entrenar la IA con fotos con luz fuerte Y con luz baja"},1,
+          {en:"Yes! The AI only learns from what it has seen. Show it the dim light too.", es:"¡Sí! La IA solo aprende de lo que ha visto. Muéstrale también la luz baja."}],
+         [{en:"Only sort apples at noon", es:"Clasificar manzanas solo al mediodía"},0,
+          {en:"That would slow everything down, and the problem would still be there.", es:"Eso haría todo más lento y el problema seguiría ahí."}],
+         [{en:"Throw away every red apple", es:"Tirar todas las manzanas rojas"},0,
+          {en:"That wastes good food. The AI needs better examples instead.", es:"Eso desperdicia comida buena. La IA necesita mejores ejemplos."}]]},
+    path:{now:{en:"Math and science. Grow a plant at home or join a garden or 4-H club.", es:"Matemáticas y ciencias. Cultiva una planta en casa o únete a un club de jardinería o 4-H."},
+          hs:{en:"Biology, chemistry, statistics, and agricultural science.", es:"Biología, química, estadística y ciencias agrícolas."},
+          col:{en:"Most agricultural and food scientists start with a bachelor's degree.", es:"La mayoría de los científicos agrícolas y de alimentos empiezan con una licenciatura."},
+          pay:"$81,970", growth:"6%",
+          gNote:{en:"2025–2035, faster than average", es:"2025–2035, más rápido que el promedio"},
+          bls:{en:"Agricultural and food scientists", es:"Científicos agrícolas y de alimentos"}}
+  },
+  rps:{
+    photos:[{src:"tour-rps-1.jpg", by:"Magda Ehlers"},{src:"tour-rps-2.jpg", by:"cottonbro studio"}],
+    p1:{h:{en:"Teaching machines to move like hands", es:"Enseñar a las máquinas a moverse como manos"},
+        t:{en:"A human hand can hold an egg without breaking it and lift a heavy bag a second later. Building a robot hand, or a prosthetic hand for a person, that can do both is a hard engineering problem.",
+           es:"Una mano humana puede sostener un huevo sin romperlo y un segundo después levantar una bolsa pesada. Construir una mano robótica, o una prótesis para una persona, que haga las dos cosas es un problema difícil de ingeniería."},
+        f:{en:"Robotics engineers are a kind of mechanical engineer: they plan, build, and test robots.",
+           es:"Los ingenieros en robótica son un tipo de ingeniero mecánico: planean, construyen y prueban robots."}},
+    tools:[
+      {i:"🖥️", n:{en:"3D design software", es:"Programas de diseño 3D"}, d:{en:"Draw every part of the robot on the computer before it's built.", es:"Dibujar cada pieza del robot en la computadora antes de construirla."}},
+      {i:"🖨️", n:{en:"3D printer", es:"Impresora 3D"}, d:{en:"Print test parts in a few hours and try them out.", es:"Imprimir piezas de prueba en pocas horas y probarlas."}},
+      {i:"🔧", n:{en:"Sensors and motors", es:"Sensores y motores"}, d:{en:"Sensors let the robot feel. Motors let it move.", es:"Los sensores permiten que el robot sienta. Los motores, que se mueva."}}],
+    sort:{bins:[{en:"🤖 Robot job", es:"🤖 Trabajo de robot"},{en:"🧑 Person job", es:"🧑 Trabajo de persona"}],
+      items:[["📦",{en:"lift 500 heavy boxes", es:"levantar 500 cajas pesadas"},0],["🚗",{en:"weld the same car part all day", es:"soldar la misma pieza de auto todo el día"},0],
+             ["🌊",{en:"explore the deep ocean floor", es:"explorar el fondo del mar"},0],["🫂",{en:"comfort a friend who is sad", es:"consolar a un amigo triste"},1],
+             ["⚖️",{en:"decide what's fair in a game", es:"decidir qué es justo en un juego"},1],["💡",{en:"invent a brand-new robot idea", es:"inventar una idea nueva de robot"},1]]},
+    ai:{en:"Robots use cameras and AI to recognize objects before they grab them. Some prosthetic hands use sensors on the skin that read tiny muscle signals, and AI helps turn those signals into hand movements.",
+        es:"Los robots usan cámaras e IA para reconocer objetos antes de agarrarlos. Algunas prótesis de mano usan sensores en la piel que leen pequeñas señales de los músculos, y la IA ayuda a convertir esas señales en movimientos."},
+    choice:{q:{en:"A robot hand keeps breaking eggs because it squeezes too hard. What should the engineer do?",
+               es:"Una mano robótica sigue rompiendo huevos porque aprieta demasiado. ¿Qué debe hacer la ingeniera?"},
+      o:[[{en:"Add touch sensors so the hand can feel how hard it's squeezing", es:"Agregar sensores de tacto para que la mano sienta qué tan fuerte aprieta"},1,
+          {en:"Yes! With feedback from sensors, the robot can adjust its grip.", es:"¡Sí! Con la información de los sensores, el robot puede ajustar cómo agarra."}],
+         [{en:"Only use hard-boiled eggs", es:"Usar solo huevos cocidos"},0,
+          {en:"The robot would still crush other soft things, like fruit.", es:"El robot seguiría aplastando otras cosas blandas, como la fruta."}],
+         [{en:"Make the hand move faster", es:"Hacer que la mano se mueva más rápido"},0,
+          {en:"Faster doesn't mean gentler. It could break even more eggs.", es:"Más rápido no significa más suave. Podría romper más huevos."}]]},
+    path:{now:{en:"Math, science, and coding. Join a robotics club or FIRST LEGO League team.", es:"Matemáticas, ciencias y programación. Únete a un club de robótica o a un equipo de FIRST LEGO League."},
+          hs:{en:"Algebra, geometry, physics, computer science, and engineering or robotics classes.", es:"Álgebra, geometría, física, informática y clases de ingeniería o robótica."},
+          col:{en:"Most start with a bachelor's degree in mechanical engineering or mechanical engineering technology.", es:"La mayoría empieza con una licenciatura en ingeniería mecánica o tecnología de ingeniería mecánica."},
+          pay:"$104,110", growth:"11%",
+          gNote:{en:"2025–2035, much faster than average", es:"2025–2035, mucho más rápido que el promedio"},
+          bls:{en:"Mechanical engineers (includes robotics engineers)", es:"Ingenieros mecánicos (incluye ingenieros en robótica)"}}
+  },
+  coins:{
+    photos:[{src:"tour-coins-1.jpg", by:"Towfiqu barbhuiya"},{src:"tour-coins-2.jpg", by:"ThisIsEngineering"}],
+    p1:{h:{en:"Keeping everyone's money safe", es:"Cuidar el dinero de todos"},
+        t:{en:"Every second, people pay with cards and phones. Banks have to move that money correctly and catch thieves who try to use someone else's card.",
+           es:"Cada segundo, la gente paga con tarjetas y teléfonos. Los bancos tienen que mover ese dinero correctamente y atrapar a los ladrones que intentan usar la tarjeta de otra persona."},
+        f:{en:"Fintech means financial technology: the apps and computer systems that handle money.", es:"Fintech significa tecnología financiera: las apps y sistemas que manejan el dinero."}},
+    tools:[
+      {i:"⌨️", n:{en:"Code", es:"Código"}, d:{en:"Write the apps people use to pay, save, and check their money.", es:"Escribir las apps que la gente usa para pagar, ahorrar y revisar su dinero."}},
+      {i:"🔐", n:{en:"Security", es:"Seguridad"}, d:{en:"Protect accounts so hackers can't get in.", es:"Proteger las cuentas para que los hackers no puedan entrar."}},
+      {i:"📊", n:{en:"Data", es:"Datos"}, d:{en:"Look for patterns, like spending that doesn't match a person's habits.", es:"Buscar patrones, como compras que no se parecen a las costumbres de una persona."}}],
+    sort:{bins:[{en:"✅ Looks normal", es:"✅ Parece normal"},{en:"🚩 Suspicious", es:"🚩 Sospechoso"}],
+      items:[["🌮",{en:"$4 lunch near school on a Tuesday", es:"almuerzo de $4 cerca de la escuela un martes"},0],["🛒",{en:"$60 at the grocery store you always use", es:"$60 en el súper de siempre"},0],
+             ["📱",{en:"the same $25 phone bill as every month", es:"la misma cuenta de teléfono de $25 de cada mes"},0],["📺",{en:"$2,000 TV in another country at 3 a.m.", es:"televisión de $2,000 en otro país a las 3 a.m."},1],
+             ["🎁",{en:"10 gift cards bought in 5 minutes", es:"10 tarjetas de regalo compradas en 5 minutos"},1],["✈️",{en:"card used in Dallas and Paris one hour apart", es:"tarjeta usada en Dallas y en París con una hora de diferencia"},1]]},
+    ai:{en:"Banks use AI to learn each customer's normal spending. When a purchase doesn't fit the pattern, the AI flags it and the bank can text the customer to check.",
+        es:"Los bancos usan IA para aprender cómo gasta normalmente cada cliente. Cuando una compra no encaja en el patrón, la IA la marca y el banco puede mandarle un mensaje al cliente para confirmar."},
+    choice:{q:{en:"The bank's AI blocks a student's card every time they buy lunch on a field trip to another city. What should the engineer do?",
+               es:"La IA del banco bloquea la tarjeta de un estudiante cada vez que compra el almuerzo en una excursión a otra ciudad. ¿Qué debe hacer el ingeniero?"},
+      o:[[{en:"Train the AI on more examples of normal travel, and let customers confirm by text", es:"Entrenar la IA con más ejemplos de viajes normales y dejar que los clientes confirmen por mensaje"},1,
+          {en:"Yes! Better examples plus a quick check keep people safe without blocking them.", es:"¡Sí! Mejores ejemplos y una confirmación rápida protegen a la gente sin bloquearla."}],
+         [{en:"Turn off fraud alerts for everyone", es:"Apagar las alertas de fraude para todos"},0,
+          {en:"Then thieves could use stolen cards without being caught.", es:"Entonces los ladrones podrían usar tarjetas robadas sin que los atrapen."}],
+         [{en:"Don't let students use cards on trips", es:"No dejar que los estudiantes usen tarjetas en viajes"},0,
+          {en:"That punishes the customer instead of fixing the AI.", es:"Eso castiga al cliente en lugar de arreglar la IA."}]]},
+    path:{now:{en:"Math, especially percents and data. Try a coding club or a free online coding course.", es:"Matemáticas, sobre todo porcentajes y datos. Prueba un club de programación o un curso gratis en línea."},
+          hs:{en:"Algebra, statistics, computer science, and economics or personal finance.", es:"Álgebra, estadística, informática y economía o finanzas personales."},
+          col:{en:"Most software developers start with a bachelor's degree in computer science or a related field.", es:"La mayoría de los desarrolladores de software empiezan con una licenciatura en informática o un campo relacionado."},
+          pay:"$135,980", growth:"10%",
+          gNote:{en:"2025–2035, much faster than average", es:"2025–2035, mucho más rápido que el promedio"},
+          bls:{en:"Software developers", es:"Desarrolladores de software"}}
+  }
+};
+
+const QR = {"recycle": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 39 39\" shape-rendering=\"crispEdges\"><rect width=\"39\" height=\"39\" fill=\"#fff\"/><path d=\"M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM10,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM22,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM29,1h1v1h-1zM31,1h1v1h-1zM32,1h1v1h-1zM33,1h1v1h-1zM34,1h1v1h-1zM35,1h1v1h-1zM36,1h1v1h-1zM37,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM31,2h1v1h-1zM37,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM37,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM31,4h1v1h-1zM33,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM37,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM31,5h1v1h-1zM33,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM37,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM15,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM37,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM34,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM19,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM27,8h1v1h-1zM1,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM11,9h1v1h-1zM14,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM29,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM33,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM1,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM9,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM16,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM29,10h1v1h-1zM32,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM33,11h1v1h-1zM36,11h1v1h-1zM37,11h1v1h-1zM1,12h1v1h-1zM5,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM37,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM35,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM1,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM6,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM32,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM34,15h1v1h-1zM36,15h1v1h-1zM37,15h1v1h-1zM1,16h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM25,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM36,16h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM18,17h1v1h-1zM21,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM37,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM29,18h1v1h-1zM32,18h1v1h-1zM35,18h1v1h-1zM36,18h1v1h-1zM2,19h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM15,19h1v1h-1zM21,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM35,19h1v1h-1zM36,19h1v1h-1zM37,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM33,20h1v1h-1zM37,20h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM13,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM35,21h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM9,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM34,22h1v1h-1zM1,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM12,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM21,23h1v1h-1zM23,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM33,23h1v1h-1zM34,23h1v1h-1zM36,23h1v1h-1zM37,23h1v1h-1zM1,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM27,24h1v1h-1zM30,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM1,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM12,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM33,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM1,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM24,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM1,27h1v1h-1zM4,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM33,27h1v1h-1zM36,27h1v1h-1zM37,27h1v1h-1zM1,28h1v1h-1zM3,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM37,28h1v1h-1zM1,29h1v1h-1zM7,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM16,29h1v1h-1zM18,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM9,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM1,31h1v1h-1zM2,31h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM22,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM35,31h1v1h-1zM36,31h1v1h-1zM37,31h1v1h-1zM1,32h1v1h-1zM7,32h1v1h-1zM9,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM17,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM33,32h1v1h-1zM34,32h1v1h-1zM36,32h1v1h-1zM37,32h1v1h-1zM1,33h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM7,33h1v1h-1zM9,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM19,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM33,33h1v1h-1zM35,33h1v1h-1zM36,33h1v1h-1zM37,33h1v1h-1zM1,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM7,34h1v1h-1zM9,34h1v1h-1zM12,34h1v1h-1zM14,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM26,34h1v1h-1zM28,34h1v1h-1zM29,34h1v1h-1zM31,34h1v1h-1zM33,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM1,35h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM7,35h1v1h-1zM9,35h1v1h-1zM10,35h1v1h-1zM15,35h1v1h-1zM19,35h1v1h-1zM22,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM29,35h1v1h-1zM36,35h1v1h-1zM37,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM12,36h1v1h-1zM15,36h1v1h-1zM17,36h1v1h-1zM20,36h1v1h-1zM21,36h1v1h-1zM22,36h1v1h-1zM23,36h1v1h-1zM24,36h1v1h-1zM27,36h1v1h-1zM28,36h1v1h-1zM29,36h1v1h-1zM30,36h1v1h-1zM31,36h1v1h-1zM33,36h1v1h-1zM37,36h1v1h-1zM1,37h1v1h-1zM2,37h1v1h-1zM3,37h1v1h-1zM4,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM10,37h1v1h-1zM12,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM18,37h1v1h-1zM20,37h1v1h-1zM21,37h1v1h-1zM23,37h1v1h-1zM24,37h1v1h-1zM25,37h1v1h-1zM26,37h1v1h-1zM27,37h1v1h-1zM30,37h1v1h-1zM31,37h1v1h-1zM33,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM37,37h1v1h-1z\" fill=\"#000\"/></svg>", "fresh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 43 43\" shape-rendering=\"crispEdges\"><rect width=\"43\" height=\"43\" fill=\"#fff\"/><path d=\"M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM14,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM21,1h1v1h-1zM22,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM29,1h1v1h-1zM32,1h1v1h-1zM33,1h1v1h-1zM35,1h1v1h-1zM36,1h1v1h-1zM37,1h1v1h-1zM38,1h1v1h-1zM39,1h1v1h-1zM40,1h1v1h-1zM41,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM33,2h1v1h-1zM35,2h1v1h-1zM41,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM32,3h1v1h-1zM35,3h1v1h-1zM37,3h1v1h-1zM38,3h1v1h-1zM39,3h1v1h-1zM41,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM35,4h1v1h-1zM37,4h1v1h-1zM38,4h1v1h-1zM39,4h1v1h-1zM41,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM35,5h1v1h-1zM37,5h1v1h-1zM38,5h1v1h-1zM39,5h1v1h-1zM41,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM33,6h1v1h-1zM35,6h1v1h-1zM41,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM33,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM38,7h1v1h-1zM39,7h1v1h-1zM40,7h1v1h-1zM41,7h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM29,8h1v1h-1zM32,8h1v1h-1zM1,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM30,9h1v1h-1zM33,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM37,9h1v1h-1zM38,9h1v1h-1zM39,9h1v1h-1zM1,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM24,10h1v1h-1zM27,10h1v1h-1zM29,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM37,10h1v1h-1zM39,10h1v1h-1zM40,10h1v1h-1zM41,10h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM22,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM31,11h1v1h-1zM33,11h1v1h-1zM36,11h1v1h-1zM37,11h1v1h-1zM1,12h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM37,12h1v1h-1zM38,12h1v1h-1zM41,12h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM36,13h1v1h-1zM38,13h1v1h-1zM39,13h1v1h-1zM40,13h1v1h-1zM1,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM28,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM34,14h1v1h-1zM35,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM40,14h1v1h-1zM41,14h1v1h-1zM1,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM34,15h1v1h-1zM37,15h1v1h-1zM38,15h1v1h-1zM1,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM19,16h1v1h-1zM22,16h1v1h-1zM24,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM33,16h1v1h-1zM35,16h1v1h-1zM40,16h1v1h-1zM41,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM34,17h1v1h-1zM36,17h1v1h-1zM39,17h1v1h-1zM41,17h1v1h-1zM1,18h1v1h-1zM3,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM35,18h1v1h-1zM36,18h1v1h-1zM37,18h1v1h-1zM40,18h1v1h-1zM41,18h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM19,19h1v1h-1zM21,19h1v1h-1zM23,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM38,19h1v1h-1zM39,19h1v1h-1zM1,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM9,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM25,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM37,20h1v1h-1zM38,20h1v1h-1zM40,20h1v1h-1zM41,20h1v1h-1zM1,21h1v1h-1zM2,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM11,21h1v1h-1zM14,21h1v1h-1zM17,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM36,21h1v1h-1zM39,21h1v1h-1zM1,22h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM35,22h1v1h-1zM36,22h1v1h-1zM37,22h1v1h-1zM39,22h1v1h-1zM40,22h1v1h-1zM41,22h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM21,23h1v1h-1zM23,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM33,23h1v1h-1zM38,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM19,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM35,24h1v1h-1zM36,24h1v1h-1zM38,24h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM13,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM39,25h1v1h-1zM41,25h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM32,26h1v1h-1zM35,26h1v1h-1zM36,26h1v1h-1zM37,26h1v1h-1zM38,26h1v1h-1zM40,26h1v1h-1zM41,26h1v1h-1zM1,27h1v1h-1zM4,27h1v1h-1zM7,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM19,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM36,27h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM27,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM36,28h1v1h-1zM38,28h1v1h-1zM41,28h1v1h-1zM1,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM10,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM20,29h1v1h-1zM23,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM38,29h1v1h-1zM39,29h1v1h-1zM40,29h1v1h-1zM1,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM35,30h1v1h-1zM36,30h1v1h-1zM37,30h1v1h-1zM38,30h1v1h-1zM39,30h1v1h-1zM40,30h1v1h-1zM41,30h1v1h-1zM1,31h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM7,31h1v1h-1zM8,31h1v1h-1zM9,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM38,31h1v1h-1zM1,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM35,32h1v1h-1zM37,32h1v1h-1zM38,32h1v1h-1zM1,33h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM6,33h1v1h-1zM7,33h1v1h-1zM13,33h1v1h-1zM15,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM23,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM33,33h1v1h-1zM34,33h1v1h-1zM35,33h1v1h-1zM36,33h1v1h-1zM37,33h1v1h-1zM38,33h1v1h-1zM39,33h1v1h-1zM9,34h1v1h-1zM11,34h1v1h-1zM16,34h1v1h-1zM18,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM22,34h1v1h-1zM24,34h1v1h-1zM26,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM33,34h1v1h-1zM37,34h1v1h-1zM38,34h1v1h-1zM40,34h1v1h-1zM41,34h1v1h-1zM1,35h1v1h-1zM2,35h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM7,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM13,35h1v1h-1zM17,35h1v1h-1zM18,35h1v1h-1zM22,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM28,35h1v1h-1zM31,35h1v1h-1zM32,35h1v1h-1zM33,35h1v1h-1zM35,35h1v1h-1zM37,35h1v1h-1zM38,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM9,36h1v1h-1zM12,36h1v1h-1zM14,36h1v1h-1zM16,36h1v1h-1zM18,36h1v1h-1zM19,36h1v1h-1zM20,36h1v1h-1zM21,36h1v1h-1zM22,36h1v1h-1zM23,36h1v1h-1zM26,36h1v1h-1zM28,36h1v1h-1zM29,36h1v1h-1zM31,36h1v1h-1zM32,36h1v1h-1zM33,36h1v1h-1zM37,36h1v1h-1zM1,37h1v1h-1zM3,37h1v1h-1zM4,37h1v1h-1zM5,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM10,37h1v1h-1zM11,37h1v1h-1zM12,37h1v1h-1zM14,37h1v1h-1zM16,37h1v1h-1zM22,37h1v1h-1zM24,37h1v1h-1zM25,37h1v1h-1zM27,37h1v1h-1zM28,37h1v1h-1zM30,37h1v1h-1zM33,37h1v1h-1zM34,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM37,37h1v1h-1zM39,37h1v1h-1zM40,37h1v1h-1zM41,37h1v1h-1zM1,38h1v1h-1zM3,38h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM7,38h1v1h-1zM9,38h1v1h-1zM10,38h1v1h-1zM11,38h1v1h-1zM15,38h1v1h-1zM19,38h1v1h-1zM20,38h1v1h-1zM23,38h1v1h-1zM24,38h1v1h-1zM26,38h1v1h-1zM29,38h1v1h-1zM33,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM38,38h1v1h-1zM1,39h1v1h-1zM3,39h1v1h-1zM4,39h1v1h-1zM5,39h1v1h-1zM7,39h1v1h-1zM9,39h1v1h-1zM10,39h1v1h-1zM15,39h1v1h-1zM16,39h1v1h-1zM19,39h1v1h-1zM23,39h1v1h-1zM26,39h1v1h-1zM27,39h1v1h-1zM28,39h1v1h-1zM29,39h1v1h-1zM30,39h1v1h-1zM34,39h1v1h-1zM35,39h1v1h-1zM36,39h1v1h-1zM37,39h1v1h-1zM38,39h1v1h-1zM1,40h1v1h-1zM7,40h1v1h-1zM12,40h1v1h-1zM13,40h1v1h-1zM14,40h1v1h-1zM15,40h1v1h-1zM19,40h1v1h-1zM21,40h1v1h-1zM22,40h1v1h-1zM23,40h1v1h-1zM24,40h1v1h-1zM25,40h1v1h-1zM28,40h1v1h-1zM29,40h1v1h-1zM33,40h1v1h-1zM34,40h1v1h-1zM37,40h1v1h-1zM38,40h1v1h-1zM40,40h1v1h-1zM1,41h1v1h-1zM2,41h1v1h-1zM3,41h1v1h-1zM4,41h1v1h-1zM5,41h1v1h-1zM6,41h1v1h-1zM7,41h1v1h-1zM9,41h1v1h-1zM11,41h1v1h-1zM12,41h1v1h-1zM14,41h1v1h-1zM15,41h1v1h-1zM17,41h1v1h-1zM19,41h1v1h-1zM20,41h1v1h-1zM23,41h1v1h-1zM25,41h1v1h-1zM26,41h1v1h-1zM27,41h1v1h-1zM30,41h1v1h-1zM31,41h1v1h-1zM32,41h1v1h-1zM35,41h1v1h-1zM36,41h1v1h-1zM37,41h1v1h-1zM39,41h1v1h-1z\" fill=\"#000\"/></svg>", "rps": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 39 39\" shape-rendering=\"crispEdges\"><rect width=\"39\" height=\"39\" fill=\"#fff\"/><path d=\"M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM9,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM16,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM21,1h1v1h-1zM22,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM29,1h1v1h-1zM31,1h1v1h-1zM32,1h1v1h-1zM33,1h1v1h-1zM34,1h1v1h-1zM35,1h1v1h-1zM36,1h1v1h-1zM37,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM21,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM29,2h1v1h-1zM31,2h1v1h-1zM37,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM11,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM29,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM37,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM31,4h1v1h-1zM33,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM37,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM31,5h1v1h-1zM33,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM37,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM23,6h1v1h-1zM25,6h1v1h-1zM27,6h1v1h-1zM31,6h1v1h-1zM37,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM34,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM9,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM19,8h1v1h-1zM23,8h1v1h-1zM25,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM1,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM24,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM31,9h1v1h-1zM34,9h1v1h-1zM36,9h1v1h-1zM37,9h1v1h-1zM1,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM29,10h1v1h-1zM32,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM1,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM26,11h1v1h-1zM34,11h1v1h-1zM3,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM16,12h1v1h-1zM20,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM33,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM18,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM34,13h1v1h-1zM35,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM34,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM1,15h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM26,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM33,15h1v1h-1zM35,15h1v1h-1zM36,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM36,16h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM28,17h1v1h-1zM30,17h1v1h-1zM34,17h1v1h-1zM35,17h1v1h-1zM1,18h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM17,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM28,18h1v1h-1zM31,18h1v1h-1zM34,18h1v1h-1zM36,18h1v1h-1zM37,18h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM7,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM35,19h1v1h-1zM36,19h1v1h-1zM37,19h1v1h-1zM1,20h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM18,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM31,20h1v1h-1zM34,20h1v1h-1zM36,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM14,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM22,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM33,21h1v1h-1zM37,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM34,22h1v1h-1zM1,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM31,23h1v1h-1zM32,23h1v1h-1zM1,24h1v1h-1zM2,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM35,24h1v1h-1zM37,24h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM19,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM33,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM25,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM37,26h1v1h-1zM2,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM8,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM36,27h1v1h-1zM1,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM36,28h1v1h-1zM37,28h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM16,29h1v1h-1zM19,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM9,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM21,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM29,30h1v1h-1zM33,30h1v1h-1zM35,30h1v1h-1zM37,30h1v1h-1zM1,31h1v1h-1zM2,31h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM9,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM35,31h1v1h-1zM36,31h1v1h-1zM37,31h1v1h-1zM1,32h1v1h-1zM7,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM23,32h1v1h-1zM25,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM33,32h1v1h-1zM1,33h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM7,33h1v1h-1zM11,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM16,33h1v1h-1zM19,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM22,33h1v1h-1zM24,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM33,33h1v1h-1zM34,33h1v1h-1zM36,33h1v1h-1zM1,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM7,34h1v1h-1zM9,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM12,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM21,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM26,34h1v1h-1zM28,34h1v1h-1zM29,34h1v1h-1zM31,34h1v1h-1zM33,34h1v1h-1zM37,34h1v1h-1zM1,35h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM7,35h1v1h-1zM9,35h1v1h-1zM12,35h1v1h-1zM14,35h1v1h-1zM15,35h1v1h-1zM17,35h1v1h-1zM18,35h1v1h-1zM21,35h1v1h-1zM24,35h1v1h-1zM26,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM31,35h1v1h-1zM33,35h1v1h-1zM34,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM10,36h1v1h-1zM12,36h1v1h-1zM13,36h1v1h-1zM15,36h1v1h-1zM17,36h1v1h-1zM19,36h1v1h-1zM25,36h1v1h-1zM26,36h1v1h-1zM27,36h1v1h-1zM30,36h1v1h-1zM31,36h1v1h-1zM32,36h1v1h-1zM33,36h1v1h-1zM34,36h1v1h-1zM35,36h1v1h-1zM1,37h1v1h-1zM2,37h1v1h-1zM3,37h1v1h-1zM4,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM10,37h1v1h-1zM12,37h1v1h-1zM13,37h1v1h-1zM15,37h1v1h-1zM16,37h1v1h-1zM18,37h1v1h-1zM21,37h1v1h-1zM23,37h1v1h-1zM24,37h1v1h-1zM25,37h1v1h-1zM26,37h1v1h-1zM27,37h1v1h-1zM30,37h1v1h-1zM31,37h1v1h-1zM33,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM37,37h1v1h-1z\" fill=\"#000\"/></svg>", "coins": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 39 39\" shape-rendering=\"crispEdges\"><rect width=\"39\" height=\"39\" fill=\"#fff\"/><path d=\"M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM10,1h1v1h-1zM11,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM23,1h1v1h-1zM31,1h1v1h-1zM32,1h1v1h-1zM33,1h1v1h-1zM34,1h1v1h-1zM35,1h1v1h-1zM36,1h1v1h-1zM37,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM9,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM19,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM29,2h1v1h-1zM31,2h1v1h-1zM37,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM29,3h1v1h-1zM31,3h1v1h-1zM33,3h1v1h-1zM34,3h1v1h-1zM35,3h1v1h-1zM37,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM29,4h1v1h-1zM31,4h1v1h-1zM33,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM37,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM14,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM31,5h1v1h-1zM33,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM37,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM37,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM32,7h1v1h-1zM33,7h1v1h-1zM34,7h1v1h-1zM35,7h1v1h-1zM36,7h1v1h-1zM37,7h1v1h-1zM9,8h1v1h-1zM11,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM21,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM1,9h1v1h-1zM7,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM16,9h1v1h-1zM18,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM28,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM34,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM1,11h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM34,11h1v1h-1zM36,11h1v1h-1zM37,11h1v1h-1zM1,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM13,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM34,12h1v1h-1zM37,12h1v1h-1zM1,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM21,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM31,13h1v1h-1zM34,13h1v1h-1zM37,13h1v1h-1zM1,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM32,14h1v1h-1zM34,14h1v1h-1zM36,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM34,15h1v1h-1zM36,15h1v1h-1zM37,15h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM25,16h1v1h-1zM30,16h1v1h-1zM32,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM37,16h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM18,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM35,17h1v1h-1zM37,17h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM32,18h1v1h-1zM35,18h1v1h-1zM36,18h1v1h-1zM1,19h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM33,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM21,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM27,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM34,20h1v1h-1zM37,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM33,21h1v1h-1zM34,21h1v1h-1zM35,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM24,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM33,22h1v1h-1zM35,22h1v1h-1zM3,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM12,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM32,23h1v1h-1zM33,23h1v1h-1zM34,23h1v1h-1zM36,23h1v1h-1zM37,23h1v1h-1zM3,24h1v1h-1zM6,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM21,24h1v1h-1zM24,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM36,24h1v1h-1zM37,24h1v1h-1zM1,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM31,25h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM24,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM34,26h1v1h-1zM35,26h1v1h-1zM1,27h1v1h-1zM4,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM16,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM32,27h1v1h-1zM35,27h1v1h-1zM36,27h1v1h-1zM37,27h1v1h-1zM1,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM23,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM34,28h1v1h-1zM35,28h1v1h-1zM36,28h1v1h-1zM1,29h1v1h-1zM3,29h1v1h-1zM5,29h1v1h-1zM7,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM18,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM9,30h1v1h-1zM13,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM26,30h1v1h-1zM29,30h1v1h-1zM33,30h1v1h-1zM1,31h1v1h-1zM2,31h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM24,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM37,31h1v1h-1zM1,32h1v1h-1zM7,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM21,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM33,32h1v1h-1zM1,33h1v1h-1zM3,33h1v1h-1zM4,33h1v1h-1zM5,33h1v1h-1zM7,33h1v1h-1zM11,33h1v1h-1zM13,33h1v1h-1zM14,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM26,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM33,33h1v1h-1zM35,33h1v1h-1zM37,33h1v1h-1zM1,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM7,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM12,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM24,34h1v1h-1zM26,34h1v1h-1zM27,34h1v1h-1zM31,34h1v1h-1zM34,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM1,35h1v1h-1zM3,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM7,35h1v1h-1zM12,35h1v1h-1zM13,35h1v1h-1zM14,35h1v1h-1zM16,35h1v1h-1zM19,35h1v1h-1zM22,35h1v1h-1zM23,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM29,35h1v1h-1zM34,35h1v1h-1zM35,35h1v1h-1zM36,35h1v1h-1zM37,35h1v1h-1zM1,36h1v1h-1zM7,36h1v1h-1zM10,36h1v1h-1zM13,36h1v1h-1zM15,36h1v1h-1zM20,36h1v1h-1zM21,36h1v1h-1zM23,36h1v1h-1zM24,36h1v1h-1zM27,36h1v1h-1zM29,36h1v1h-1zM30,36h1v1h-1zM33,36h1v1h-1zM37,36h1v1h-1zM1,37h1v1h-1zM2,37h1v1h-1zM3,37h1v1h-1zM4,37h1v1h-1zM5,37h1v1h-1zM6,37h1v1h-1zM7,37h1v1h-1zM9,37h1v1h-1zM10,37h1v1h-1zM12,37h1v1h-1zM17,37h1v1h-1zM20,37h1v1h-1zM24,37h1v1h-1zM25,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM32,37h1v1h-1zM34,37h1v1h-1zM37,37h1v1h-1z\" fill=\"#000\"/></svg>"};
+
+let tour = null;   // {id, scene, toolsOpen:Set, sort:{...}, choice, roadOpen:Set}
+const TOTAL_SCENES = 7;   // 6 scenes + finish
+const t = k => TT[k][lang];
+
+function openTour(){
+  touch();
+  $("careerModal").classList.add("hidden");
+  tour = {id:station.id, scene:0, toolsOpen:new Set(), sort:null, choice:-1, roadOpen:new Set()};
+  $("tour").classList.remove("hidden");
+  renderTour();
+}
+function closeTour(){ tour = null; $("tour").classList.add("hidden"); }
+
+function photo(p){
+  return `<div><img class="tphoto" src="${p.src}" alt=""><div class="credit">${t("photo")}: ${p.by ? p.by + " / " : ""}Pexels</div></div>`;
+}
+
+function newSort(T){
+  const items = T.sort.items.slice().sort(()=>Math.random()-0.5).slice(0,6);
+  return {items, i:0, correct:0, start:Date.now(), fb:"", fbOk:true, done:false, secs:0};
+}
+
+function renderTour(){
+  if (!tour) return;
+  const T = TOURS[tour.id], s = station;
+  $("tourTitle").textContent = s.career.ico + "  " + L(s.career.title);
+  $("tourExit").textContent = t("exit");
+  $("tourProg").style.width = ((tour.scene+1)/TOTAL_SCENES*100) + "%";
+  const sc = tour.scene;
+  let h = "";
+  if (sc===0){
+    h = `<div class="tscene">${photo(T.photos[0])}
+      <div><p class="tkicker">${t("k1")}</p><h3>${L(T.p1.h)}</h3><p>${L(T.p1.t)}</p><div class="fact">💡 ${L(T.p1.f)}</div></div></div>`;
+  } else if (sc===1){
+    h = `<div class="tscene">${photo(T.photos[1])}
+      <div><p class="tkicker">${t("k2")}</p><h3>${L(s.career.title)}</h3><p>${L(s.career.what)}</p>
+      <p class="hint">${t("toolsHint")}</p><div class="tools">${T.tools.map((x,i)=>`
+        <button class="tool ${tour.toolsOpen.has(i)?'open':''}" data-tool="${i}"><span class="ti">${x.i}</span><b>${L(x.n)}</b>
+        <span>${tour.toolsOpen.has(i)?L(x.d):"…"}</span></button>`).join("")}</div></div></div>`;
+  } else if (sc===2){
+    if (!tour.sort) tour.sort = newSort(T);
+    const g = tour.sort;
+    let card;
+    if (g.done){
+      card = `<div class="sortcard"><div class="si">🏁</div><div class="sn">${TT.sortDone[lang](g.correct, g.items.length, g.secs)}</div>
+              <button class="ghost-btn" id="sortAgain">${t("sortAgain")}</button></div>`;
+    } else {
+      const it = g.items[g.i];
+      card = `<div class="sortcard"><div class="score">${g.i+1} / ${g.items.length}</div><div class="si">${it[0]}</div><div class="sn">${L(it[1])}</div>
+              <div class="bins" style="grid-template-columns:repeat(${T.sort.bins.length},minmax(0,1fr))">${T.sort.bins.map((b,i)=>`<button data-bin="${i}">${L(b)}</button>`).join("")}</div>
+              <div class="sortfb ${g.fbOk?'ok':'no'}">${g.fb}</div></div>`;
+    }
+    h = `<div class="tscene"><div><p class="tkicker">${t("k3")}</p><h3>${lang==="es" ? "¿Puedes clasificar como una IA?" : "Can you sort like an AI?"}</h3>
+      <p>${t("sortHint")}</p></div>${card}</div>`;
+  } else if (sc===3){
+    const n = Math.max(0, counts.reduce((a,b)=>a+b,0));
+    const yours = n ? Math.max(4, Math.min(30, n/3)) : 2;
+    h = `<div class="tscene one"><div><p class="tkicker">${t("k4")}</p><h3>${L(s.career.title)} + AI</h3><p>${L(T.ai)}</p>
+      <div class="cmp"><div class="row"><span>${t("yourAI")}</span><div><div class="track"><div class="fill" id="fillYou" data-w="${yours}"></div></div><span class="hint">${TT.ex[lang](n)}</span></div></div>
+      <div class="row"><span>${t("realAI")}</span><div><div class="track"><div class="fill" id="fillReal" data-w="100"></div></div><span class="hint">${TT.ex[lang](t("many"))}</span></div></div></div>
+      <div class="fact">🧠 ${t("aiLead")}</div></div></div>`;
+  } else if (sc===4){
+    const C = T.choice;
+    h = `<div class="tscene one"><div><p class="tkicker">${t("k5")}</p><h3>${L(C.q)}</h3><p class="hint">${t("pick")}</p>
+      <div class="choices">${C.o.map((o,i)=>{
+        const picked = tour.choice===i, cls = picked ? (o[1]?'right':'wrong') : '';
+        return `<button class="choice ${cls}" data-choice="${i}">${L(o[0])}${picked?`<small>${L(o[2])}</small>`:""}</button>`;}).join("")}</div></div></div>`;
+  } else if (sc===5){
+    const P = T.path;
+    const stops = [
+      [t("stepNow"), L(P.now)],
+      [t("stepHS"), L(P.hs) + " " + t("hsMore")],
+      [t("stepCol"), L(P.col)],
+      [t("stepJob"), `${L(P.bls)}<div class="pay"><div>${t("median")}<strong>${P.pay}</strong>${t("perYear")}</div><div>${t("growth")}<strong>${P.growth}</strong>${L(P.gNote)}</div></div><div style="margin-top:8px">${t("medianWhy")}</div>`]
+    ];
+    h = `<div class="tscene"><div><p class="tkicker">${t("k6")}</p><h3>${L(s.career.title)}</h3><p class="hint">${t("roadHint")}</p>
+      <div class="road">${stops.map((x,i)=>`<button class="stop ${tour.roadOpen.has(i)?'open':''}" data-stop="${i}"><span class="num">${i+1}</span>
+        <span><b>${x[0]}</b><span>${tour.roadOpen.has(i)?x[1]:"…"}</span></span></button>`).join("")}</div></div>
+      <div><div class="qrbox">${QR[tour.id]}<p>${t("scan")}<br><b>bls.gov/ooh</b></p></div>
+      <p class="hint" style="margin-top:10px">${t("source")}</p></div></div>`;
+  } else {
+    h = `<div class="tscene one" style="text-align:center"><div><div class="badge-big">🏅</div><h3>${t("finTitle")}</h3><p>${t("finText")}</p>
+      <div class="career" style="max-width:none;box-shadow:none;border:1px solid var(--line);text-align:left;margin-top:10px">
+      <div class="badge">${tr("careerBadge")}</div><h2 style="font-size:26px">${s.career.ico} ${L(s.career.title)}</h2><p>${L(s.career.what)}</p></div></div></div>`;
+  }
+  $("tourBody").innerHTML = h;
+  $("tourCount").textContent = TT.of[lang](Math.min(sc+1,6), 6);
+  $("tourBack").textContent = t("back");
+  $("tourBack").style.visibility = sc===0 ? "hidden" : "visible";
+  $("tourNext").textContent = sc>=TOTAL_SCENES-1 ? t("done") : t("next");
+  bindTour();
+  if (sc===3) requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".fill").forEach(f=>f.style.width = f.dataset.w + "%");
+  }));
+  $("tourBody").scrollTop = 0;
+}
+
+function bindTour(){
+  const T = TOURS[tour.id];
+  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ tour.toolsOpen.add(+b.dataset.tool); renderTour(); });
+  document.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>{ tour.roadOpen.add(+b.dataset.stop); renderTour(); });
+  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{ tour.choice = +b.dataset.choice; renderTour(); });
+  document.querySelectorAll("[data-bin]").forEach(b=>b.onclick=()=>{
+    const g = tour.sort, it = g.items[g.i], pick = +b.dataset.bin;
+    if (pick===it[2]){ g.correct++; g.fb = t("right"); g.fbOk = true; }
+    else { g.fb = TT.wrongIs[lang](L(T.sort.bins[it[2]])); g.fbOk = false; }
+    g.i++;
+    if (g.i >= g.items.length){ g.done = true; g.secs = Math.round((Date.now()-g.start)/1000); }
+    renderTour();
+  });
+  const again = $("sortAgain"); if (again) again.onclick = ()=>{ tour.sort = newSort(T); renderTour(); };
+}
+
+$("tourNext").onclick = ()=>{ if (!tour) return; if (tour.scene >= TOTAL_SCENES-1) closeTour(); else { tour.scene++; renderTour(); } };
+$("tourBack").onclick = ()=>{ if (!tour || tour.scene===0) return; tour.scene--; renderTour(); };
+$("tourExit").onclick = closeTour;
 
 /* start */
 setLang("en");
