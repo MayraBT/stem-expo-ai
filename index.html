@@ -151,7 +151,7 @@
         <div class="gpct" id="gPct"></div>
       </div>
       <div class="countdown hidden" id="countdown"></div>
-      <div class="status" id="status"><div class="spinner"></div><div id="statusText"></div></div>
+      <div class="status" id="status"><div class="spinner"></div><div id="statusText"></div><button class="pill primary hidden" id="retryBtn"></button><div id="statusDetail" style="font-size:13px;opacity:.7"></div></div>
     </div>
 
     <div class="panel">
@@ -189,8 +189,8 @@ const T = {
   camStart:  {en:"Starting the camera…", es:"Encendiendo la cámara…"},
   camError:  {en:"The camera didn't start. Tap “Allow” when Safari asks, or check Settings › Safari › Camera.",
               es:"La cámara no encendió. Toca “Permitir” cuando Safari pregunte, o revisa Configuración › Safari › Cámara."},
-  modelError:{en:"The AI couldn't load. Check the internet connection and reload the page.",
-              es:"La IA no pudo cargar. Revisa la conexión a internet y vuelve a cargar la página."},
+  modelError:{en:"The AI couldn't load. Check the internet connection, then tap Try again.",
+              es:"La IA no pudo cargar. Revisa la conexión a internet y toca Intentar de nuevo."},
   hold:      {en:"Hold to teach", es:"Mantén para enseñar"},
   examples:  {en:"examples", es:"ejemplos"},
   needMore:  {en:"Teach at least 2 groups first", es:"Primero enséñale al menos 2 grupos"},
@@ -210,6 +210,7 @@ const T = {
   aiLink:    {en:"How AI helps:", es:"Cómo ayuda la IA:"},
   classes:   {en:"Classes to take:", es:"Clases para tomar:"},
   close:     {en:"Close", es:"Cerrar"},
+  retry:     {en:"Try again", es:"Intentar de nuevo"},
   addCoin:   {en:"➕ Add this coin", es:"➕ Sumar esta moneda"},
   clearTotal:{en:"Clear", es:"Borrar"},
   totalLbl:  {en:"Total:", es:"Total:"},
@@ -419,9 +420,14 @@ async function openStation(id){
   $("home").classList.add("hidden");
   $("station").classList.remove("hidden");
   renderStation();
+  await startStation();
+}
+async function startStation(){
+  stopCamera();
   showStatus(tr("loading"));
-  try { await loadModel(); } catch(e){ console.error(e); showStatus(tr("modelError"), true); return; }
-  await startCamera();
+  try { await loadModel(); }
+  catch(e){ console.error(e); showStatus(tr("modelError"), true, String(e && e.message || e)); return; }
+  if (station) await startCamera();
 }
 function goHome(){
   stopCamera();
@@ -446,10 +452,13 @@ function clearExamples(){
 /* ============================================================
    Camera
    ============================================================ */
-function showStatus(msg, error){
+function showStatus(msg, error, detail){
   $("status").classList.remove("hidden");
   $("status").querySelector(".spinner").classList.toggle("hidden", !!error);
   $("statusText").textContent = msg;
+  $("retryBtn").textContent = tr("retry");
+  $("retryBtn").classList.toggle("hidden", !error);
+  $("statusDetail").textContent = detail || "";
 }
 function hideStatus(){ $("status").classList.add("hidden"); }
 
@@ -473,10 +482,11 @@ async function startCamera(){
     hideStatus();
   }catch(e){
     console.error(e);
-    showStatus(tr("camError"), true);
+    showStatus(tr("camError"), true, String(e && (e.name || e.message) || e));
   }
 }
-$("flipBtn").onclick = ()=>{ facing = facing==="user" ? "environment" : "user"; startCamera(); };
+$("flipBtn").onclick = ()=>{ facing = facing==="user" ? "environment" : "user"; model ? startCamera() : startStation(); };
+$("retryBtn").onclick = ()=>startStation();
 
 /* ============================================================
    AI: MobileNet features + nearest-neighbor vote
@@ -487,7 +497,7 @@ function loadModel(){
     modelPromise = (async ()=>{
       try { await tf.setBackend("webgl"); } catch(e){ await tf.setBackend("cpu"); }
       await tf.ready();
-      const m = await tf.loadLayersModel("model.json");
+      const m = await tf.loadLayersModel("model.json?v=2");
       tf.tidy(()=>m.predict(tf.zeros([1,224,224,3])));   // warm up
       model = m;
       return m;
@@ -542,7 +552,9 @@ function classify(vec){
    ============================================================ */
 function bindTeach(btn){
   const i = +btn.dataset.cls;
-  const start = e=>{ e.preventDefault(); holding = i; btn.classList.add("holding"); touch(); };
+  const start = e=>{ e.preventDefault(); touch();
+    if (!model || !stream){ startStation(); return; }
+    holding = i; btn.classList.add("holding"); };
   const stop  = ()=>{ if (holding===i){ holding = -1; btn.classList.remove("holding"); } };
   btn.addEventListener("pointerdown", start);
   btn.addEventListener("pointerup", stop);
