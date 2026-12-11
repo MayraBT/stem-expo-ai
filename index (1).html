@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Train an AI in 2 Minutes · Entrena una IA en 2 minutos</title>
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6478; --bg:#f4f7fb; --card:#ffffff; --line:#dfe5ee;
+    --blue:#2563eb; --teal:#0d9488; --amber:#f59e0b; --rose:#e11d48; --violet:#7c3aed; --green:#16a34a;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+  .hidden{display:none!important}
+
+  /* ---------- top bar ---------- */
+  .bar{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+  .bar h1{font-size:22px;margin:0;flex:1;line-height:1.15}
+  .pill{padding:10px 16px;border-radius:999px;background:#eef2f8;font-weight:700;font-size:16px;min-height:44px}
+  .pill.primary{background:var(--blue);color:#fff}
+  .lang{display:flex;background:#eef2f8;border-radius:999px;padding:4px}
+  .lang button{padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;min-height:40px;color:var(--muted)}
+  .lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+  /* ---------- home ---------- */
+  #home{min-height:100%;display:flex;flex-direction:column}
+  .hero{text-align:center;padding:34px 20px 10px}
+  .hero .big{font-size:clamp(34px,5.4vw,56px);font-weight:900;letter-spacing:-.02em;margin:0}
+  .hero .big span{background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:clamp(18px,2.4vw,24px);color:var(--muted);margin:10px 0 0}
+  .stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px;max-width:1100px;margin:0 auto;width:100%}
+  .scard{background:var(--card);border-radius:var(--radius);padding:22px;text-align:left;border:3px solid transparent;
+    box-shadow:0 6px 18px rgba(20,33,61,.07);display:flex;gap:18px;align-items:center;min-height:150px;transition:transform .12s}
+  .scard:active{transform:scale(.98)}
+  .scard .ico{font-size:58px;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;flex:none}
+  .scard h2{margin:0 0 6px;font-size:24px}
+  .scard p{margin:0;color:var(--muted);font-size:17px;line-height:1.35}
+  .scard .job{display:inline-block;margin-top:10px;font-size:14px;font-weight:800;padding:5px 10px;border-radius:999px}
+  .foot{margin-top:auto;text-align:center;color:var(--muted);font-size:14px;padding:16px 20px 22px}
+  .foot b{color:var(--ink)}
+
+  /* ---------- station ---------- */
+  #station{height:100%;display:flex;flex-direction:column}
+  .work{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:18px;min-height:0}
+  .camwrap{position:relative;background:#0b1220;border-radius:var(--radius);overflow:hidden;min-height:300px;display:flex;align-items:center;justify-content:center}
+  video{width:100%;height:100%;object-fit:cover}
+  video.mirror{transform:scaleX(-1)}
+  .camtools{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+  .camtools button{background:rgba(255,255,255,.92);border-radius:999px;padding:10px 14px;font-weight:800;font-size:15px;min-height:44px}
+  .guess{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:18px;padding:12px 16px;
+    display:flex;align-items:center;gap:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .guess .gico{font-size:44px;line-height:1}
+  .guess .glabel{font-size:15px;color:var(--muted);font-weight:700}
+  .guess .gname{font-size:26px;font-weight:900}
+  .guess .gpct{margin-left:auto;font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+  .status{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;font-size:20px;gap:12px;background:#0b1220}
+  .spinner{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .countdown{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(48px,9vw,96px);font-weight:900;color:#fff;
+    text-shadow:0 4px 20px rgba(0,0,0,.6);background:rgba(11,18,32,.35);text-align:center;padding:20px}
+
+  .panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:6px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .steps button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;font-weight:800;font-size:15px;min-height:56px;line-height:1.15}
+  .steps button .n{display:block;font-size:13px;color:var(--muted)}
+  .steps button.on{border-color:var(--accent,var(--blue));background:var(--accent-soft,#e8efff)}
+  .guide{background:var(--card);border-radius:18px;padding:14px 16px;font-size:18px;line-height:1.4;border:1px solid var(--line)}
+  .guide ul{margin:8px 0 0;padding-left:22px}
+  .guide li{margin:3px 0}
+
+  .classes{display:grid;gap:10px}
+  .cls{background:var(--card);border-radius:18px;border:2px solid var(--line);padding:8px 12px;display:grid;
+    grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+  .cls .cico{font-size:32px;grid-row:span 2;width:54px;text-align:center}
+  .cls .cname{font-weight:900;font-size:19px}
+  .cls .cideas{font-size:14px;color:var(--muted);line-height:1.25}
+  .cls .teach{grid-row:span 2;background:var(--accent,var(--blue));color:#fff;border-radius:14px;padding:10px 14px;font-weight:900;font-size:16px;
+    min-width:138px;min-height:54px;touch-action:none;line-height:1.15}
+  .cls .teach small{display:block;font-weight:700;font-size:13px;opacity:.9}
+  .cls .teach.holding{filter:brightness(.85);transform:scale(.97)}
+  .cls .meter{grid-column:2/3;height:12px;background:#eef2f8;border-radius:999px;overflow:hidden;position:relative}
+  .cls .meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent,var(--blue));border-radius:999px;transition:width .15s}
+  .cls .row2{grid-column:2/3;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+  .cls.top{border-color:var(--accent,var(--blue));box-shadow:0 0 0 3px var(--accent-soft,#e8efff)}
+
+  .extras{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .extras .total{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;background:var(--card);border-radius:14px;padding:8px 14px;border:1px solid var(--line)}
+  #careerBtn{position:sticky;bottom:0;box-shadow:0 -8px 16px var(--bg);flex:none}
+  .big-btn{background:var(--accent,var(--blue));color:#fff;border-radius:16px;padding:14px 18px;font-weight:900;font-size:18px;min-height:56px}
+  .ghost-btn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:800;font-size:16px;min-height:56px}
+  .result{font-size:18px;font-weight:800;background:var(--card);border-radius:14px;padding:10px 14px;border:1px solid var(--line);flex-basis:100%}
+
+  /* ---------- career modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(11,18,32,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .career{background:#fff;border-radius:28px;max-width:620px;width:100%;padding:28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .career .badge{font-size:14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,var(--blue))}
+  .career h2{font-size:32px;margin:6px 0 10px;line-height:1.1}
+  .career .cbig{font-size:64px;float:right;margin:34px 0 0 12px}
+  .career p{font-size:19px;line-height:1.45;margin:10px 0}
+  .career .k{font-weight:900}
+  .career .close{position:absolute;top:14px;right:14px}
+
+  @media (max-width:900px) and (orientation:portrait){
+    .work{grid-template-columns:1fr;grid-template-rows:minmax(300px,44vh) auto;overflow:auto}
+    .stations{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){ .stations{grid-template-columns:1fr} .bar h1{font-size:18px} }
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home">
+  <div class="bar">
+    <h1 style="font-size:18px;color:var(--muted)" data-t="expo"></h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">English</button><button data-lang="es">Español</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h2 class="big" data-t="heroTitle"></h2>
+    <p data-t="heroSub"></p>
+  </div>
+  <div class="stations" id="stationList"></div>
+  <div class="foot" data-t="privacy"></div>
+</section>
+
+<!-- ================= STATION ================= -->
+<section id="station" class="hidden">
+  <div class="bar">
+    <button class="pill" id="homeBtn" data-t="home"></button>
+    <h1 id="stTitle"></h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="es">ES</button>
+    </div>
+    <button class="pill" id="resetBtn" data-t="reset"></button>
+  </div>
+
+  <div class="work">
+    <div class="camwrap">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="camtools"><button id="flipBtn" data-t="flip"></button></div>
+      <div class="guess hidden" id="guess">
+        <div class="gico" id="gIco"></div>
+        <div><div class="glabel" data-t="aiThinks"></div><div class="gname" id="gName"></div></div>
+        <div class="gpct" id="gPct"></div>
+      </div>
+      <div class="countdown hidden" id="countdown"></div>
+      <div class="status" id="status"><div class="spinner"></div><div id="statusText"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="steps" id="steps"></div>
+      <div class="guide" id="guide"></div>
+      <div class="classes" id="classes"></div>
+      <div class="extras" id="extras"></div>
+      <button class="big-btn" id="careerBtn"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAREER CARD ================= -->
+<div class="modal hidden" id="careerModal">
+  <div class="career" id="careerCard"></div>
+</div>
+
+<script src="tf.min.js"></script>
+<script>
+/* ============================================================
+   Content (English / Spanish)
+   ============================================================ */
+const T = {
+  expo:      {en:"Dallas ISD STEM Expo", es:"Dallas ISD STEM Expo"},
+  heroTitle: {en:'Train an <span>AI</span> in 2 Minutes', es:'Entrena una <span>IA</span> en 2 minutos'},
+  heroSub:   {en:"Teach the computer. Try to fool it. Then fix it. Pick a station!",
+              es:"Enséñale a la computadora. Intenta engañarla. Luego arréglala. ¡Elige una estación!"},
+  privacy:   {en:"<b>Your pictures never leave this iPad.</b> The AI keeps only numbers, and they are erased when you press Start Over.",
+              es:"<b>Tus imágenes nunca salen de este iPad.</b> La IA solo guarda números, y se borran al presionar Empezar de nuevo."},
+  home:      {en:"← Stations", es:"← Estaciones"},
+  reset:     {en:"Start Over", es:"Empezar de nuevo"},
+  flip:      {en:"🔄 Flip camera", es:"🔄 Cambiar cámara"},
+  aiThinks:  {en:"The AI thinks…", es:"La IA cree que es…"},
+  loading:   {en:"Getting the AI ready…", es:"Preparando la IA…"},
+  camStart:  {en:"Starting the camera…", es:"Encendiendo la cámara…"},
+  camError:  {en:"The camera didn't start. Tap “Allow” when Safari asks, or check Settings › Safari › Camera.",
+              es:"La cámara no encendió. Toca “Permitir” cuando Safari pregunte, o revisa Configuración › Safari › Cámara."},
+  modelError:{en:"The AI couldn't load. Check the internet connection and reload the page.",
+              es:"La IA no pudo cargar. Revisa la conexión a internet y vuelve a cargar la página."},
+  hold:      {en:"Hold to teach", es:"Mantén para enseñar"},
+  examples:  {en:"examples", es:"ejemplos"},
+  needMore:  {en:"Teach at least 2 groups first", es:"Primero enséñale al menos 2 grupos"},
+  stepNames: {en:["Teach","Test","Fool it","Fix it"], es:["Enseña","Prueba","Engáñala","Arréglala"]},
+  stepWord:  {en:"Step", es:"Paso"},
+  guide1:    {en:"Pick a group. <b>Hold its button</b> while you show the objects to the camera. Turn each one so the AI sees different sides. Teach every group.",
+              es:"Elige un grupo. <b>Mantén presionado su botón</b> mientras muestras los objetos a la cámara. Gíralos para que la IA vea distintos lados. Enséñale todos los grupos."},
+  guide2:    {en:"Now show the camera something it has <b>not</b> seen yet. Watch the bars. How sure is the AI?",
+              es:"Ahora muéstrale a la cámara algo que <b>no</b> ha visto. Mira las barras. ¿Qué tan segura está la IA?"},
+  guide3:    {en:"Can you make the AI guess <b>wrong</b>? Try these:",
+              es:"¿Puedes hacer que la IA se <b>equivoque</b>? Prueba con esto:"},
+  guide4:    {en:"Teach the AI the tricky objects too, then test again. Choosing better examples is a real job: that's what <b>data scientists</b> do!",
+              es:"Enséñale también los objetos difíciles y vuelve a probar. Escoger mejores ejemplos es un trabajo de verdad: ¡eso hacen los <b>científicos de datos</b>!"},
+  careerBtn: {en:"🎓 See my STEM career", es:"🎓 Ver mi carrera STEM"},
+  careerBadge:{en:"Your STEM career", es:"Tu carrera STEM"},
+  whatTheyDo:{en:"What they do:", es:"Qué hacen:"},
+  aiLink:    {en:"How AI helps:", es:"Cómo ayuda la IA:"},
+  classes:   {en:"Classes to take:", es:"Clases para tomar:"},
+  close:     {en:"Close", es:"Cerrar"},
+  addCoin:   {en:"➕ Add this coin", es:"➕ Sumar esta moneda"},
+  clearTotal:{en:"Clear", es:"Borrar"},
+  totalLbl:  {en:"Total:", es:"Total:"},
+  coinPrompt:{en:"Math check: add 3 coins one at a time. Is the AI's total right?",
+              es:"Reto de mate: suma 3 monedas, una a la vez. ¿Está bien el total de la IA?"},
+  coinUnsure:{en:"The AI isn't sure yet. Teach it more, or hold the coin closer.",
+              es:"La IA todavía no está segura. Enséñale más o acerca la moneda."},
+  play:      {en:"✊ Play against the AI!", es:"✊ ¡Juega contra la IA!"},
+  rpsCount:  {en:["Rock…","Paper…","Scissors!"], es:["Piedra…","Papel…","¡Tijera!"]},
+  rpsWin:    {en:(s,a)=>`The AI saw ${s} and played ${a}. The AI wins! 🤖`, es:(s,a)=>`La IA vio ${s} y jugó ${a}. ¡Gana la IA! 🤖`},
+  rpsUnsure: {en:"The AI couldn't tell what you played. Teach it more, then play again!",
+              es:"La IA no supo qué jugaste. ¡Enséñale más y vuelve a jugar!"},
+  rpsWhy:    {en:"Why does the AI always win? It sees your hand first. That's not fair! Engineers have to think about fairness too.",
+              es:"¿Por qué siempre gana la IA? Ve tu mano primero. ¡No es justo! Los ingenieros también piensan en lo que es justo."}
+};
+
+const STATIONS = [
+  {
+    id:"recycle", ico:"♻️", color:"#16a34a", soft:"#e3f6ea", cam:"environment",
+    title:{en:"Recycle, Compost, or Trash?", es:"¿Reciclar, composta o basura?"},
+    blurb:{en:"Teach the AI to sort what we throw away.", es:"Enséñale a la IA a separar lo que tiramos."},
+    job:{en:"Environmental Engineer", es:"Ingeniería ambiental"},
+    classes:[
+      {ico:"♻️", name:{en:"Recycle", es:"Reciclar"}, ideas:{en:"bottle, can, cereal box, newspaper", es:"botella, lata, caja de cereal, periódico"}},
+      {ico:"🍌", name:{en:"Compost", es:"Composta"}, ideas:{en:"banana peel, apple, dry leaves", es:"cáscara de plátano, manzana, hojas secas"}},
+      {ico:"🗑️", name:{en:"Trash", es:"Basura"}, ideas:{en:"chip bag, straw, foam cup", es:"bolsa de papitas, popote, vaso de unicel"}},
+      {ico:"⬜", name:{en:"Nothing", es:"Nada"}, ideas:{en:"just the empty background", es:"solo el fondo vacío"}}
+    ],
+    fool:{en:["a crushed can","a juice pouch","a paper coffee cup (it has a plastic lining!)"],
+          es:["una lata aplastada","un juguito en bolsita","un vaso de café de papel (¡tiene plástico por dentro!)"]},
+    career:{ico:"🌎", title:{en:"Environmental Engineer", es:"Ingeniero(a) ambiental"},
+      what:{en:"Designs ways to keep our air, water, and land clean, like smarter recycling plants.",
+            es:"Diseña maneras de mantener limpios el aire, el agua y la tierra, como plantas de reciclaje más inteligentes."},
+      ai:{en:"Recycling plants use cameras and AI to sort materials on fast-moving belts, so less ends up in landfills.",
+          es:"Las plantas de reciclaje usan cámaras e IA para separar materiales en bandas rápidas, y así menos termina en el basurero."},
+      classes:{en:"Math, biology, chemistry, environmental science, computer science",
+               es:"Matemáticas, biología, química, ciencias ambientales, informática"}}
+  },
+  {
+    id:"fresh", ico:"🍏", color:"#d97706", soft:"#fdf1dc", cam:"environment",
+    title:{en:"Fresh or Spoiled?", es:"¿Fresco o echado a perder?"},
+    blurb:{en:"Teach the AI to check food like an inspector.", es:"Enséñale a la IA a revisar comida como un inspector."},
+    job:{en:"Food Safety & Agriculture", es:"Seguridad alimentaria y agricultura"},
+    classes:[
+      {ico:"🍏", name:{en:"Fresh", es:"Fresco"}, ideas:{en:"yellow banana, shiny apple, green leaf", es:"plátano amarillo, manzana brillante, hoja verde"}},
+      {ico:"🟤", name:{en:"Spoiled", es:"Echado a perder"}, ideas:{en:"spotted banana, bruised apple, brown leaf", es:"plátano manchado, manzana golpeada, hoja café"}},
+      {ico:"⬜", name:{en:"Nothing", es:"Nada"}, ideas:{en:"just the empty background", es:"solo el fondo vacío"}}
+    ],
+    fool:{en:["a yellow sticky note","a banana-shaped toy","an apple turned so the bruise is hidden"],
+          es:["una nota adhesiva amarilla","un juguete en forma de plátano","una manzana volteada para esconder el golpe"]},
+    career:{ico:"🌽", title:{en:"Agricultural Scientist & Food Safety Inspector", es:"Científico(a) agrícola e inspector(a) de alimentos"},
+      what:{en:"Helps farms grow healthy crops and makes sure the food we eat is safe.",
+            es:"Ayuda a las granjas a cultivar plantas sanas y se asegura de que la comida sea segura."},
+      ai:{en:"Cameras with AI can spot bruised fruit and sick plants faster than people can check them one by one.",
+          es:"Las cámaras con IA pueden encontrar fruta golpeada y plantas enfermas más rápido que revisarlas una por una."},
+      classes:{en:"Math, biology, chemistry, agricultural science, statistics",
+               es:"Matemáticas, biología, química, ciencias agrícolas, estadística"}}
+  },
+  {
+    id:"rps", ico:"✌️", color:"#7c3aed", soft:"#efe7fe", cam:"user",
+    title:{en:"Rock, Paper, Scissors", es:"Piedra, papel o tijera"},
+    blurb:{en:"Teach the AI to read your hand. Then play!", es:"Enséñale a la IA a leer tu mano. ¡Y luego juega!"},
+    job:{en:"Robotics Engineer", es:"Ingeniería en robótica"},
+    classes:[
+      {ico:"✊", name:{en:"Rock", es:"Piedra"}, ideas:{en:"make a fist", es:"cierra la mano"}},
+      {ico:"✋", name:{en:"Paper", es:"Papel"}, ideas:{en:"open your hand flat", es:"abre la mano"}},
+      {ico:"✌️", name:{en:"Scissors", es:"Tijera"}, ideas:{en:"two fingers out", es:"saca dos dedos"}},
+      {ico:"⬜", name:{en:"Nothing", es:"Nada"}, ideas:{en:"no hand in the picture", es:"sin mano en la imagen"}}
+    ],
+    fool:{en:["a hand with a glove on","your hand at a weird angle","a friend's hand (different size or skin tone)"],
+          es:["una mano con guante","tu mano en un ángulo raro","la mano de otra persona (otro tamaño o tono de piel)"]},
+    career:{ico:"🦾", title:{en:"Robotics & Prosthetics Engineer", es:"Ingeniero(a) en robótica y prótesis"},
+      what:{en:"Builds robot hands and prosthetic hands that help people pick up, hold, and move things.",
+            es:"Construye manos robóticas y prótesis que ayudan a las personas a agarrar, sostener y mover cosas."},
+      ai:{en:"AI helps robots understand hand signals and helps prosthetic hands respond to the person using them.",
+          es:"La IA ayuda a los robots a entender señales con la mano y a las prótesis a responder a quien las usa."},
+      classes:{en:"Math, physics, engineering, computer science, robotics",
+               es:"Matemáticas, física, ingeniería, informática, robótica"}}
+  },
+  {
+    id:"coins", ico:"🪙", color:"#2563eb", soft:"#e6eefe", cam:"environment",
+    title:{en:"Coin Counter", es:"Contador de monedas"},
+    blurb:{en:"Teach the AI to tell coins apart. Then count money!", es:"Enséñale a la IA a distinguir monedas. ¡Y luego cuenta dinero!"},
+    job:{en:"Financial Technology", es:"Tecnología financiera"},
+    classes:[
+      {ico:"🟠", value:1,  name:{en:"Penny (1¢)", es:"1 centavo"}, ideas:{en:"hold it close to the camera", es:"acércala a la cámara"}},
+      {ico:"⚪", value:5,  name:{en:"Nickel (5¢)", es:"5 centavos"}, ideas:{en:"thick and smooth edge", es:"gruesa y de borde liso"}},
+      {ico:"🔘", value:10, name:{en:"Dime (10¢)", es:"10 centavos"}, ideas:{en:"the smallest coin", es:"la moneda más pequeña"}},
+      {ico:"🪙", value:25, name:{en:"Quarter (25¢)", es:"25 centavos"}, ideas:{en:"the biggest coin", es:"la moneda más grande"}},
+      {ico:"⬜", value:0,  name:{en:"Nothing", es:"Nada"}, ideas:{en:"just the empty background", es:"solo el fondo vacío"}}
+    ],
+    fool:{en:["a nickel next to a quarter","a coin showing its back side","a coin from another country or an arcade token"],
+          es:["un níquel junto a una moneda de 25","una moneda mostrando su otro lado","una moneda de otro país o una ficha de juegos"]},
+    career:{ico:"🏦", title:{en:"Financial Technology (Fintech) Engineer", es:"Ingeniero(a) en tecnología financiera"},
+      what:{en:"Builds the machines and apps that count, check, and move money safely.",
+            es:"Construye las máquinas y aplicaciones que cuentan, revisan y mueven dinero de forma segura."},
+      ai:{en:"Coin machines, bank apps that read checks, and fraud alerts all use pattern recognition like the one you just trained.",
+          es:"Las máquinas de monedas, las apps del banco que leen cheques y las alertas de fraude usan reconocimiento de patrones como el que entrenaste."},
+      classes:{en:"Math, statistics, economics, computer science",
+               es:"Matemáticas, estadística, economía, informática"}}
+  }
+];
+
+/* ============================================================
+   State
+   ============================================================ */
+let lang = "en";
+let station = null;
+let step = 0;
+let facing = "environment";
+let stream = null;
+let model = null;
+let modelPromise = null;
+let examples = [];          // {cls, vec: Float32Array (unit length)}
+let counts = [];
+let smooth = [];            // smoothed confidences shown on screen
+let holding = -1;
+let lastAdd = 0;
+let lastPredict = 0;
+let busy = false;
+let coinTotal = 0;
+let lastActivity = Date.now();
+const IDLE_MS = 3 * 60 * 1000;   // back to home after 3 idle minutes
+const ADD_EVERY_MS = 110;
+const PREDICT_EVERY_MS = 140;
+const MIN_PER_CLASS = 5;
+const SHARPNESS = 25;
+const $ = id => document.getElementById(id);
+const tr = k => T[k][lang];
+const L = o => o[lang];
+
+/* ============================================================
+   Language + rendering
+   ============================================================ */
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML = tr(el.dataset.t));
+  renderHome();
+  if (station) renderStation();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+function renderHome(){
+  $("stationList").innerHTML = STATIONS.map(s=>`
+    <button class="scard" data-st="${s.id}" style="border-color:${s.soft}">
+      <div class="ico" style="background:${s.soft}">${s.ico}</div>
+      <div><h2>${L(s.title)}</h2><p>${L(s.blurb)}</p>
+        <span class="job" style="background:${s.soft};color:${s.color}">🎓 ${L(s.job)}</span></div>
+    </button>`).join("");
+  document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>openStation(b.dataset.st)));
+}
+
+function renderStation(){
+  const s = station;
+  document.documentElement.style.setProperty("--accent", s.color);
+  document.documentElement.style.setProperty("--accent-soft", s.soft);
+  $("stTitle").textContent = s.ico + "  " + L(s.title);
+  $("careerBtn").textContent = tr("careerBtn");
+
+  const names = tr("stepNames");
+  $("steps").innerHTML = names.map((n,i)=>`<button class="${i===step?'on':''}" data-step="${i}"><span class="n">${tr("stepWord")} ${i+1}</span>${n}</button>`).join("");
+  document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{step=+b.dataset.step;renderStation();}));
+
+  let g = tr("guide"+(step+1));
+  if (step===2) g += "<ul>"+L(s.fool).map(x=>`<li>${x}</li>`).join("")+"</ul>";
+  $("guide").innerHTML = g;
+
+  $("classes").innerHTML = s.classes.map((c,i)=>`
+    <div class="cls" id="cls${i}">
+      <div class="cico">${c.ico}</div>
+      <div><div class="cname">${L(c.name)}</div><div class="cideas">${L(c.ideas)}</div></div>
+      <button class="teach" data-cls="${i}">${tr("hold")}<small id="cnt${i}">${counts[i]} ${tr("examples")}</small></button>
+      <div class="meter"><i id="bar${i}"></i></div>
+      <div class="row2"><span></span><span id="pct${i}"></span></div>
+    </div>`).join("");
+  document.querySelectorAll(".teach").forEach(bindTeach);
+
+  // station-specific extras
+  let ex = "";
+  if (s.id==="coins"){
+    ex = `<button class="big-btn" id="addCoin">${tr("addCoin")}</button>
+          <span class="total"><span style="font-size:16px;color:var(--muted)">${tr("totalLbl")}</span> <span id="coinTotal">${money(coinTotal)}</span></span>
+          <button class="ghost-btn" id="clearCoin">${tr("clearTotal")}</button>
+          <div class="result" id="extraMsg">${tr("coinPrompt")}</div>`;
+  } else if (s.id==="rps"){
+    ex = `<button class="big-btn" id="playRps">${tr("play")}</button>
+          <div class="result hidden" id="extraMsg"></div>`;
+  }
+  $("extras").innerHTML = ex;
+  if (s.id==="coins"){ $("addCoin").onclick = addCoin; $("clearCoin").onclick = ()=>{coinTotal=0;$("coinTotal").textContent=money(0);}; }
+  if (s.id==="rps"){ $("playRps").onclick = playRps; }
+  updateBars();
+}
+
+function money(c){ return "$" + (c/100).toFixed(2); }
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+async function openStation(id){
+  station = STATIONS.find(s=>s.id===id);
+  step = 0;
+  facing = station.cam;
+  clearExamples();
+  $("home").classList.add("hidden");
+  $("station").classList.remove("hidden");
+  renderStation();
+  showStatus(tr("loading"));
+  try { await loadModel(); } catch(e){ console.error(e); showStatus(tr("modelError"), true); return; }
+  await startCamera();
+}
+function goHome(){
+  stopCamera();
+  clearExamples();
+  station = null;
+  $("careerModal").classList.add("hidden");
+  $("station").classList.add("hidden");
+  $("home").classList.remove("hidden");
+}
+$("homeBtn").onclick = goHome;
+$("resetBtn").onclick = ()=>{ clearExamples(); step=0; renderStation(); };
+
+function clearExamples(){
+  examples = [];
+  const n = station ? station.classes.length : 0;
+  counts = new Array(n).fill(0);
+  smooth = new Array(n).fill(0);
+  coinTotal = 0;
+  $("guess") && $("guess").classList.add("hidden");
+}
+
+/* ============================================================
+   Camera
+   ============================================================ */
+function showStatus(msg, error){
+  $("status").classList.remove("hidden");
+  $("status").querySelector(".spinner").classList.toggle("hidden", !!error);
+  $("statusText").textContent = msg;
+}
+function hideStatus(){ $("status").classList.add("hidden"); }
+
+function stopCamera(){
+  if (stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; }
+  $("video").srcObject = null;
+}
+async function startCamera(){
+  stopCamera();
+  showStatus(tr("camStart"));
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{ facingMode:{ideal:facing}, width:{ideal:640}, height:{ideal:480} }
+    });
+    const v = $("video");
+    v.srcObject = stream;
+    v.classList.toggle("mirror", facing==="user");
+    await v.play();
+    await new Promise(r=>{ if (v.videoWidth) r(); else v.onloadedmetadata = r; });
+    hideStatus();
+  }catch(e){
+    console.error(e);
+    showStatus(tr("camError"), true);
+  }
+}
+$("flipBtn").onclick = ()=>{ facing = facing==="user" ? "environment" : "user"; startCamera(); };
+
+/* ============================================================
+   AI: MobileNet features + nearest-neighbor vote
+   (the same approach Google's Teachable Machine uses)
+   ============================================================ */
+function loadModel(){
+  if (!modelPromise){
+    modelPromise = (async ()=>{
+      try { await tf.setBackend("webgl"); } catch(e){ await tf.setBackend("cpu"); }
+      await tf.ready();
+      const m = await tf.loadLayersModel("model.json");
+      tf.tidy(()=>m.predict(tf.zeros([1,224,224,3])));   // warm up
+      model = m;
+      return m;
+    })().catch(e=>{ modelPromise = null; throw e; });
+  }
+  return modelPromise;
+}
+
+function embed(){
+  const v = $("video");
+  if (!model || !v.videoWidth || v.readyState < 2) return null;
+  const data = tf.tidy(()=>{
+    let img = tf.browser.fromPixels(v);
+    const [h,w] = img.shape, s = Math.min(h,w);
+    img = img.slice([Math.floor((h-s)/2), Math.floor((w-s)/2), 0], [s, s, 3]);
+    const x = tf.image.resizeBilinear(img, [224,224]).toFloat().div(127.5).sub(1).expandDims(0);
+    const f = model.predict(x).mean([1,2]).squeeze();
+    return f.div(f.norm().add(1e-8));
+  });
+  const out = data.dataSync().slice();
+  data.dispose();
+  return out;
+}
+
+function classify(vec){
+  const n = station.classes.length;
+  const ready = counts.filter(c=>c>=MIN_PER_CLASS).length;
+  if (ready < 2) return null;
+  // For each group: average similarity of its 3 closest examples.
+  // Then softmax, so a clear match reads ~90–99% and a toss-up reads ~50/50.
+  const per = Array.from({length:n}, ()=>[]);
+  for (const e of examples){
+    let d = 0; const a = e.vec;
+    for (let i=0;i<a.length;i++) d += a[i]*vec[i];
+    per[e.cls].push(d);
+  }
+  const score = per.map(list=>{
+    if (list.length < MIN_PER_CLASS) return null;
+    list.sort((a,b)=>b-a);
+    const k = Math.min(3, list.length);
+    let s = 0; for (let i=0;i<k;i++) s += list[i];
+    return s/k;
+  });
+  const best = Math.max(...score.filter(s=>s!==null));
+  const exps = score.map(s=> s===null ? 0 : Math.exp((s-best)*SHARPNESS));
+  const sum = exps.reduce((a,b)=>a+b,0);
+  return exps.map(x=>x/sum);
+}
+
+/* ============================================================
+   Teaching (press and hold)
+   ============================================================ */
+function bindTeach(btn){
+  const i = +btn.dataset.cls;
+  const start = e=>{ e.preventDefault(); holding = i; btn.classList.add("holding"); touch(); };
+  const stop  = ()=>{ if (holding===i){ holding = -1; btn.classList.remove("holding"); } };
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointerleave", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("contextmenu", e=>e.preventDefault());
+}
+window.addEventListener("pointerup", ()=>{ if (holding>=0){ document.querySelectorAll(".teach.holding").forEach(b=>b.classList.remove("holding")); holding=-1; } });
+
+/* ============================================================
+   Main loop
+   ============================================================ */
+function loop(t){
+  requestAnimationFrame(loop);
+  if (!station || busy || !stream) return;
+  if (holding>=0 && t-lastAdd > ADD_EVERY_MS){
+    lastAdd = t;
+    const v = embed();
+    if (v){
+      examples.push({cls:holding, vec:v});
+      counts[holding]++;
+      const c = $("cnt"+holding); if (c) c.textContent = `${counts[holding]} ${tr("examples")}`;
+    }
+  }
+  if (t-lastPredict > PREDICT_EVERY_MS){
+    lastPredict = t;
+    const v = embed();
+    if (!v) return;
+    const p = classify(v);
+    if (!p){ $("guess").classList.add("hidden"); smooth.fill(0); updateBars(); return; }
+    for (let i=0;i<p.length;i++) smooth[i] = smooth[i]*0.55 + p[i]*0.45;
+    updateBars();
+  }
+}
+requestAnimationFrame(loop);
+
+function topClass(){
+  let best=-1, bv=-1;
+  smooth.forEach((v,i)=>{ if (v>bv){bv=v;best=i;} });
+  return {i:best, conf:bv};
+}
+
+function updateBars(){
+  if (!station) return;
+  const ready = counts.filter(c=>c>=MIN_PER_CLASS).length >= 2;
+  const {i:top, conf} = topClass();
+  station.classes.forEach((c,i)=>{
+    const bar = $("bar"+i), pct = $("pct"+i), card = $("cls"+i);
+    if (!bar) return;
+    const val = ready ? Math.round(smooth[i]*100) : 0;
+    bar.style.width = val + "%";
+    pct.textContent = ready ? val + "%" : "";
+    card.classList.toggle("top", ready && i===top && conf>0.4);
+  });
+  if (ready && top>=0){
+    const c = station.classes[top];
+    $("gIco").textContent = c.ico;
+    $("gName").textContent = L(c.name);
+    $("gPct").textContent = Math.round(conf*100) + "%";
+    $("guess").classList.remove("hidden");
+  } else {
+    $("guess").classList.add("hidden");
+  }
+}
+
+/* ============================================================
+   Station extras
+   ============================================================ */
+function addCoin(){
+  touch();
+  const {i, conf} = topClass();
+  const ready = counts.filter(c=>c>=MIN_PER_CLASS).length >= 2;
+  const c = station.classes[i];
+  if (!ready || conf < 0.6 || !c || !c.value){ $("extraMsg").textContent = tr("coinUnsure"); return; }
+  coinTotal += c.value;
+  $("coinTotal").textContent = money(coinTotal);
+  $("extraMsg").textContent = `${c.ico} +${c.value}¢ → ${money(coinTotal)}`;
+}
+
+async function playRps(){
+  touch();
+  const msg = $("extraMsg");
+  const ready = counts.filter(c=>c>=MIN_PER_CLASS).length >= 2;
+  if (!ready){ msg.classList.remove("hidden"); msg.textContent = tr("needMore"); return; }
+  const cd = $("countdown");
+  cd.classList.remove("hidden");
+  for (const w of tr("rpsCount")){ cd.textContent = w; await new Promise(r=>setTimeout(r,750)); }
+  cd.classList.add("hidden");
+  const {i, conf} = topClass();
+  const beats = {0:1, 1:2, 2:0};   // rock→paper, paper→scissors, scissors→rock
+  msg.classList.remove("hidden");
+  if (i>2 || conf < 0.5){ msg.textContent = tr("rpsUnsure"); return; }
+  const you = station.classes[i], ai = station.classes[beats[i]];
+  msg.innerHTML = T.rpsWin[lang](you.ico+" "+L(you.name), ai.ico+" "+L(ai.name)) +
+                  `<div style="font-weight:600;font-size:16px;margin-top:6px;color:var(--muted)">${tr("rpsWhy")}</div>`;
+}
+
+/* ============================================================
+   Career card
+   ============================================================ */
+$("careerBtn").onclick = ()=>{
+  touch();
+  const c = station.career;
+  $("careerCard").innerHTML = `
+    <button class="pill close" id="closeCareer">${tr("close")} ✕</button>
+    <div class="badge">${tr("careerBadge")}</div>
+    <div class="cbig">${c.ico}</div>
+    <h2>${L(c.title)}</h2>
+    <p><span class="k">${tr("whatTheyDo")}</span> ${L(c.what)}</p>
+    <p><span class="k">${tr("aiLink")}</span> ${L(c.ai)}</p>
+    <p><span class="k">${tr("classes")}</span> ${L(c.classes)}</p>`;
+  $("careerModal").classList.remove("hidden");
+  $("closeCareer").onclick = ()=>$("careerModal").classList.add("hidden");
+};
+$("careerModal").addEventListener("click", e=>{ if (e.target.id==="careerModal") $("careerModal").classList.add("hidden"); });
+
+/* ============================================================
+   Idle reset for the next visitor
+   ============================================================ */
+function touch(){ lastActivity = Date.now(); }
+["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev, touch, {passive:true}));
+setInterval(()=>{ if (station && holding<0 && Date.now()-lastActivity > IDLE_MS) goHome(); }, 5000);
+document.addEventListener("visibilitychange", ()=>{ if (document.hidden) stopCamera(); else if (station) startCamera(); });
+
+/* start */
+setLang("en");
+loadModel().catch(e=>console.error(e));   // preload while visitors pick a station
+</script>
+</body>
+</html>
