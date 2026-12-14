@@ -268,9 +268,9 @@
   <div class="tnav"><button class="ghost-btn" id="tourBack"></button><span class="count" id="tourCount"></span><button class="big-btn" id="tourNext"></button></div>
 </div>
 
-<script src="tf.min.js"></script>
-<script src="model-data.js"></script>
-<script src="tour-photos.js"></script>
+<script src="tf.min.js?v=20261214"></script>
+<script src="model-data.js?v=20261214"></script>
+<script src="tour-photos.js?v=20261214"></script>
 <script>
 /* ============================================================
    Content (English / Spanish)
@@ -1216,7 +1216,7 @@ function openTour(){
 function closeTour(){ tour = null; $("tour").classList.add("hidden"); }
 
 function photo(p){
-  return `<div><img class="tphoto" src="${(window.TOUR_PHOTOS && window.TOUR_PHOTOS[p.src]) || p.src}" alt=""><div class="credit">${t("photo")}: ${p.by ? p.by + " / " : ""}Pexels</div></div>`;
+  return `<div><img class="tphoto" src="${(window.TOUR_PHOTOS && window.TOUR_PHOTOS[p.src]) || p.src}" alt="" onerror="this.parentNode.style.display='none'"><div class="credit">${t("photo")}: ${p.by ? p.by + " / " : ""}Pexels</div></div>`;
 }
 
 function newSort(T){
