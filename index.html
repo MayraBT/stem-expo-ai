@@ -65,7 +65,7 @@
     text-shadow:0 4px 20px rgba(0,0,0,.6);background:rgba(11,18,32,.35);text-align:center;padding:20px}
 
   .panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:6px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .steps button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;font-weight:800;font-size:15px;min-height:56px;line-height:1.15}
   .steps button .n{display:block;font-size:13px;color:var(--muted)}
   .steps button.on{border-color:var(--accent,var(--blue));background:var(--accent-soft,#e8efff)}
@@ -105,6 +105,37 @@
   .career .k{font-weight:900}
   .career .close{position:absolute;top:14px;right:14px}
 
+
+  /* ---------- accuracy challenge ---------- */
+  .ch h3{margin:0 0 6px;font-size:22px}
+  .ch p{margin:6px 0}
+  .ch .aiNow{background:var(--accent-soft,#e8efff);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:900;margin:8px 0}
+  .ch .tally{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .ch .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:16px;background:#fff}
+  .ch .dot.y{background:#16a34a;border-color:#16a34a;color:#fff}
+  .ch .dot.n{background:#e11d48;border-color:#e11d48;color:#fff}
+  .ch .rw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .ch .rw button{border-radius:16px;padding:14px;font-weight:900;font-size:20px;min-height:64px;color:#fff}
+  .ch .rw .yes{background:#16a34a}.ch .rw .no{background:#e11d48}
+  .ch .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-weight:900}
+  .frac > span:first-child{border-bottom:3px solid currentColor;padding:0 4px}
+  .frac > span{padding:0 4px}
+  .score3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:30px;font-weight:900;margin:8px 0}
+  .score3 .eq{color:var(--muted);font-size:24px}
+  .bars2{display:grid;gap:10px;margin:10px 0}
+  .bars2 .b{display:grid;grid-template-columns:5.5em 1fr 4.2em;gap:10px;align-items:center;font-weight:800}
+  .bars2 .track{height:28px;background:#eef2f8;border-radius:999px;overflow:hidden}
+  .bars2 .fill{height:100%;background:var(--accent,var(--blue));border-radius:999px}
+  .bars2 .fill.before{opacity:.45}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
+  .chips button.on{border-color:var(--accent,var(--blue));background:var(--accent-soft,#e8efff)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:6px}
+  .q .ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .q .ans button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;min-height:52px}
+  .q input{font:inherit;font-size:20px;width:5.5em;padding:10px;border-radius:12px;border:2px solid var(--line)}
+  .q .fb{font-weight:800;font-size:18px;margin-top:8px}
 
   /* ---------- career tour ---------- */
   .tour{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
@@ -264,7 +295,7 @@ const T = {
   hold:      {en:"Hold to teach", es:"Mantén para enseñar"},
   examples:  {en:"examples", es:"ejemplos"},
   needMore:  {en:"Teach at least 2 groups first", es:"Primero enséñale al menos 2 grupos"},
-  stepNames: {en:["Teach","Test","Fool it","Fix it"], es:["Enseña","Prueba","Engáñala","Arréglala"]},
+  stepNames: {en:["Teach","Test","Fool it","Fix it","Score it"], es:["Enseña","Prueba","Engáñala","Arréglala","Califícala"]},
   stepWord:  {en:"Step", es:"Paso"},
   guide1:    {en:"Pick a group. <b>Hold its button</b> while you show the objects to the camera. Turn each one so the AI sees different sides. Teach every group.",
               es:"Elige un grupo. <b>Mantén presionado su botón</b> mientras muestras los objetos a la cámara. Gíralos para que la IA vea distintos lados. Enséñale todos los grupos."},
@@ -281,6 +312,39 @@ const T = {
   classes:   {en:"Classes to take:", es:"Clases para tomar:"},
   close:     {en:"Close", es:"Cerrar"},
   retry:     {en:"Try again", es:"Intentar de nuevo"},
+  chTitle:   {en:"📏 Accuracy Challenge", es:"📏 Reto de precisión"},
+  chIntro:   {en:"How good is your AI? Show it 10 objects. After each guess, tap whether the AI was right or wrong.",
+              es:"¿Qué tan buena es tu IA? Muéstrale 10 objetos. Después de cada respuesta, toca si la IA acertó o se equivocó."},
+  chRound:   {en:r=>r===1?"Round 1: Before the fix":"Round 2: After the fix", es:r=>r===1?"Ronda 1: Antes de arreglarla":"Ronda 2: Después de arreglarla"},
+  chTest:    {en:(i)=>`Test ${i} of 10`, es:(i)=>`Prueba ${i} de 10`},
+  chAiSays:  {en:"The AI says:", es:"La IA dice:"},
+  chNoGuess: {en:"(no guess yet: teach at least 2 groups first)", es:"(todavía no adivina: primero enséñale al menos 2 grupos)"},
+  chRight:   {en:"✓ Right", es:"✓ Acertó"},
+  chWrong:   {en:"✗ Wrong", es:"✗ Se equivocó"},
+  chUndo:    {en:"Undo", es:"Deshacer"},
+  chScore:   {en:"Your AI's score", es:"La calificación de tu IA"},
+  chFixNow:  {en:"Now fix it →", es:"Ahora arréglala →"},
+  chFixText: {en:"Teach the AI more examples of the objects it got wrong. Turn them, try other angles. When you're ready, test it again.",
+              es:"Enséñale a la IA más ejemplos de los objetos en que se equivocó. Gíralos y prueba otros ángulos. Cuando estés listo, vuelve a probarla."},
+  chTestAgain:{en:"Test again (10 more) →", es:"Probar otra vez (10 más) →"},
+  chCompare: {en:"Before vs. after", es:"Antes y después"},
+  chBefore:  {en:"Before", es:"Antes"},
+  chAfter:   {en:"After", es:"Después"},
+  chBand:    {en:"Pick your grade:", es:"Elige tu grado:"},
+  chRestart: {en:"Start the challenge over", es:"Empezar el reto de nuevo"},
+  qK2:       {en:"After you fixed it, did your AI get more right, the same, or fewer?", es:"Después de arreglarla, ¿tu IA acertó más, igual o menos?"},
+  aMore:     {en:"More", es:"Más"}, aSame:{en:"Same", es:"Igual"}, aFewer:{en:"Fewer", es:"Menos"},
+  q35:       {en:"Which score is greater? Tap it, then check both as decimals.", es:"¿Cuál calificación es mayor? Tócala y luego revisa las dos como decimales."},
+  aEqual:    {en:"They are equal", es:"Son iguales"},
+  q68:       {en:"By how many percentage points did your AI's score change? (Use a negative number if it went down.)",
+              es:"¿Cuántos puntos porcentuales cambió la calificación de tu IA? (Usa un número negativo si bajó.)"},
+  check:     {en:"Check", es:"Revisar"},
+  good:      {en:"✓ Yes! ", es:"✓ ¡Sí! "},
+  tryAgainQ: {en:"✗ Not yet. Look at the bars and try again.", es:"✗ Todavía no. Mira las barras y vuelve a intentar."},
+  why35:     {en:(a,b)=>`As decimals: before = ${a}, after = ${b}.`, es:(a,b)=>`Como decimales: antes = ${a}, después = ${b}.`},
+  why68:     {en:(a,b,d)=>`${b}% − ${a}% = ${d} percentage points.`, es:(a,b,d)=>`${b}% − ${a}% = ${d} puntos porcentuales.`},
+  dsLine:    {en:"Measuring accuracy and checking whether a fix worked is exactly what data scientists do!",
+              es:"¡Medir la precisión y revisar si un arreglo funcionó es exactamente lo que hacen los científicos de datos!"},
   addCoin:   {en:"➕ Add this coin", es:"➕ Sumar esta moneda"},
   clearTotal:{en:"Clear", es:"Borrar"},
   totalLbl:  {en:"Total:", es:"Total:"},
@@ -402,6 +466,7 @@ let lastAdd = 0;
 let lastPredict = 0;
 let busy = false;
 let coinTotal = 0;
+let ch = {phase:"test1", r1:[], r2:[], band:"35", ans:null, fb:""};
 let lastActivity = Date.now();
 const IDLE_MS = 3 * 60 * 1000;   // back to home after 3 idle minutes
 const ADD_EVERY_MS = 110;
@@ -447,9 +512,14 @@ function renderStation(){
   $("steps").innerHTML = names.map((n,i)=>`<button class="${i===step?'on':''}" data-step="${i}"><span class="n">${tr("stepWord")} ${i+1}</span>${n}</button>`).join("");
   document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{step=+b.dataset.step;renderStation();}));
 
-  let g = tr("guide"+(step+1));
-  if (step===2) g += "<ul>"+L(s.fool).map(x=>`<li>${x}</li>`).join("")+"</ul>";
-  $("guide").innerHTML = g;
+  if (step===4){
+    $("guide").innerHTML = renderChallenge();
+  } else {
+    let g = tr("guide"+(step+1));
+    if (step===2) g += "<ul>"+L(s.fool).map(x=>`<li>${x}</li>`).join("")+"</ul>";
+    $("guide").innerHTML = g;
+  }
+  $("classes").classList.toggle("hidden", step===4 && ch.phase!=="fix");
 
   $("classes").innerHTML = s.classes.map((c,i)=>`
     <div class="cls" id="cls${i}">
@@ -475,6 +545,7 @@ function renderStation(){
   $("extras").innerHTML = ex;
   if (s.id==="coins"){ $("addCoin").onclick = addCoin; $("clearCoin").onclick = ()=>{coinTotal=0;$("coinTotal").textContent=money(0);}; }
   if (s.id==="rps"){ $("playRps").onclick = playRps; }
+  if (step===4) bindChallenge();
   updateBars();
 }
 
@@ -518,6 +589,7 @@ function clearExamples(){
   counts = new Array(n).fill(0);
   smooth = new Array(n).fill(0);
   coinTotal = 0;
+  ch = {phase:"test1", r1:[], r2:[], band:"35", ans:null, fb:""};
   $("guess") && $("guess").classList.add("hidden");
 }
 
@@ -689,6 +761,11 @@ function updateBars(){
     pct.textContent = ready ? val + "%" : "";
     card.classList.toggle("top", ready && i===top && conf>0.4);
   });
+  const chg = $("chGuess");
+  if (chg){
+    if (ready && top>=0){ const c = station.classes[top]; chg.textContent = `${c.ico} ${L(c.name)} · ${Math.round(conf*100)}%`; }
+    else chg.textContent = tr("chNoGuess");
+  }
   if (ready && top>=0){
     const c = station.classes[top];
     $("gIco").textContent = c.ico;
@@ -761,6 +838,88 @@ function touch(){ lastActivity = Date.now(); }
 setInterval(()=>{ if (station && holding<0 && Date.now()-lastActivity > IDLE_MS) goHome(); }, 5000);
 document.addEventListener("visibilitychange", ()=>{ if (document.hidden) stopCamera(); else if (station) startCamera(); });
 
+
+/* ============================================================
+   Accuracy Challenge (math)
+   ============================================================ */
+const fracHTML = (n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const sumR = r=>r.filter(Boolean).length;
+const dec = n=>(n/10).toFixed(1);
+
+function tallyHTML(r){
+  let h = '<div class="tally">';
+  for (let i=0;i<10;i++){ const v = r[i]; h += `<span class="dot ${v===true?'y':v===false?'n':''}">${v===true?'✓':v===false?'✗':i+1}</span>`; }
+  return h + '</div>';
+}
+function scoreHTML(n){
+  return `<div class="score3">${fracHTML(n,10)}<span class="eq">=</span>${dec(n)}<span class="eq">=</span>${n*10}%</div>`;
+}
+function renderChallenge(){
+  let h = `<div class="ch"><h3>${tr("chTitle")}</h3>`;
+  if (ch.phase==="test1" || ch.phase==="test2"){
+    const round = ch.phase==="test1" ? 1 : 2, r = round===1 ? ch.r1 : ch.r2;
+    h += `<p>${round===1 ? tr("chIntro") : ""}</p><p><b>${T.chRound[lang](round)}</b> · ${T.chTest[lang](Math.min(r.length+1,10))}</p>
+      <div class="aiNow">${tr("chAiSays")} <span id="chGuess"></span></div>
+      <div class="rw"><button class="yes" id="chYes">${tr("chRight")}</button><button class="no" id="chNo">${tr("chWrong")}</button></div>
+      ${tallyHTML(r)}${r.length ? `<button class="ghost-btn" id="chUndo">${tr("chUndo")}</button>` : ""}`;
+  } else if (ch.phase==="result1"){
+    h += `<p><b>${T.chRound[lang](1)}</b></p>${tallyHTML(ch.r1)}<p>${tr("chScore")}:</p>${scoreHTML(sumR(ch.r1))}
+      <div class="row"><button class="big-btn" id="chFix">${tr("chFixNow")}</button></div>`;
+  } else if (ch.phase==="fix"){
+    h += `<p><b>${T.chRound[lang](1)}:</b> ${fracHTML(sumR(ch.r1),10)} = ${sumR(ch.r1)*10}%</p><p>${tr("chFixText")}</p>
+      <div class="row"><button class="big-btn" id="chAgain">${tr("chTestAgain")}</button></div>`;
+  } else {
+    const a = sumR(ch.r1), b = sumR(ch.r2);
+    h += `<p><b>${tr("chCompare")}</b></p><div class="bars2">
+      <div class="b"><span>${tr("chBefore")}</span><div class="track"><div class="fill before" style="width:${a*10}%"></div></div><span>${fracHTML(a,10)}</span></div>
+      <div class="b"><span>${tr("chAfter")}</span><div class="track"><div class="fill" style="width:${b*10}%"></div></div><span>${fracHTML(b,10)}</span></div></div>
+      <p>${tr("chBand")}</p><div class="chips">${[["K2","K–2"],["35","3–5"],["68","6–8"]].map(([k,l])=>`<button data-band="${k}" class="${ch.band===k?'on':''}">${l}</button>`).join("")}</div>
+      <div class="q">`;
+    if (ch.band==="K2"){
+      h += `<b>${tr("qK2")}</b><div class="ans">${[["more",tr("aMore")],["same",tr("aSame")],["fewer",tr("aFewer")]].map(([k,l])=>`<button data-ans="${k}">${l}</button>`).join("")}</div>`;
+    } else if (ch.band==="35"){
+      h += `<b>${tr("q35")}</b><div class="ans">
+        <button data-ans="before">${tr("chBefore")} ${fracHTML(a,10)}</button><button data-ans="after">${tr("chAfter")} ${fracHTML(b,10)}</button>
+        <button data-ans="equal">${tr("aEqual")}</button></div>`;
+    } else {
+      h += `<b>${tr("q68")}</b><div class="ans"><input id="chNum" type="number" inputmode="numeric" step="10"> <button data-ans="num">${tr("check")}</button></div>`;
+    }
+    h += `<div class="fb" id="chFb">${ch.fb}</div></div>
+      <p style="margin-top:10px">🧠 ${tr("dsLine")}</p>
+      <div class="row"><button class="ghost-btn" id="chRestart">${tr("chRestart")}</button></div>`;
+  }
+  return h + "</div>";
+}
+function chMark(v){
+  touch();
+  const r = ch.phase==="test1" ? ch.r1 : ch.r2;
+  if (r.length>=10) return;
+  r.push(v);
+  if (r.length===10) ch.phase = ch.phase==="test1" ? "result1" : "compare";
+  renderStation();
+}
+function bindChallenge(){
+  const on = (id,f)=>{ const e=$(id); if (e) e.onclick=f; };
+  on("chYes", ()=>chMark(true));
+  on("chNo", ()=>chMark(false));
+  on("chUndo", ()=>{ (ch.phase==="test1"?ch.r1:ch.r2).pop(); renderStation(); });
+  on("chFix", ()=>{ ch.phase="fix"; renderStation(); });
+  on("chAgain", ()=>{ ch.phase="test2"; ch.r2=[]; renderStation(); });
+  on("chRestart", ()=>{ ch = {phase:"test1", r1:[], r2:[], band:ch.band, ans:null, fb:""}; renderStation(); });
+  document.querySelectorAll("[data-band]").forEach(b=>b.onclick=()=>{ ch.band=b.dataset.band; ch.fb=""; renderStation(); });
+  document.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{
+    const a = sumR(ch.r1), bb = sumR(ch.r2), k = b.dataset.ans;
+    let ok;
+    if (ch.band==="K2") ok = k===(bb>a?"more":bb<a?"fewer":"same");
+    else if (ch.band==="35") ok = k===(bb>a?"after":bb<a?"before":"equal");
+    else ok = Number($("chNum").value)===(bb-a)*10 && $("chNum").value.trim()!=="";
+    let extra = "";
+    if (ok && ch.band==="35") extra = T.why35[lang](dec(a), dec(bb));
+    if (ok && ch.band==="68") extra = T.why68[lang](a*10, bb*10, (bb-a)*10);
+    ch.fb = ok ? `<span class="ok">${tr("good")}${extra}</span>` : `<span class="no">${tr("tryAgainQ")}</span>`;
+    $("chFb").innerHTML = ch.fb;
+  });
+}
 
 /* ============================================================
    Career tours (6 scenes, about 2–3 minutes)
